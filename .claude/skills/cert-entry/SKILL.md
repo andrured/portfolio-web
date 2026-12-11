@@ -1,0 +1,38 @@
+---
+name: cert-entry
+description: Agrega o actualiza una certificación en el portafolio (tarjeta con badge, enlace de verificación y página "qué demostré" en el repo writeups). Úsalo cuando Andrés obtenga o quiera mostrar una certificación.
+argument-hint: <nombre de la certificación o URL de verificación>
+---
+
+# Agregar certificación
+
+Entrada: $ARGUMENTS
+
+## 1. Datos necesarios (pregunta los que falten, no los inventes)
+- Nombre oficial completo y emisor (por ejemplo, CyberWarFare Labs).
+- Fecha de obtención (YYYY-MM).
+- URL pública de verificación (`links.verify`). El ID de credencial solo se muestra si la página pública de verificación ya lo muestra.
+- Badge o certificado: Andrés lo deja en `public/certs/<id>.(png|svg|pdf)`. Si es PDF, genera un PNG de la primera página para la tarjeta.
+
+## 2. Página "qué demostré"
+- Debe existir en `../writeups/certs/<id>/README.md` (EN) y `README.es.md` (ES).
+- Si no existe, pide al agente `writeup-editor` que la cree a partir de la nota en `../notes-private/inbox/` usando la plantilla "qué demostré" del skill `writeup-format`.
+- Regla fija: **cero contenido del examen o del lab** (flujo, hostnames, usuarios, flags, credenciales, comandos del entorno). Solo técnicas, mapeo ATT&CK, detección y herramientas.
+
+## 3. Entrada en `entries.yaml`
+```yaml
+- id: <kebab-case>
+  type: cert
+  category: security
+  featured: true
+  date: "YYYY-MM"
+  title:   { es: "<nombre oficial>", en: "<nombre oficial>" }
+  summary: { es: "Emisor · qué evalúa en una línea", en: "Issuer · what it assesses in one line" }
+  preview: { image: "/certs/<id>.png" }
+  links:   { verify: "https://…", docs: "https://github.com/<usuario>/writeups/tree/main/certs/<id>" }
+  tags: [herramientas o áreas]
+  mitre: [técnicas demostradas]
+```
+
+## 4. Validar
+`npm run validate:entries` en verde y muéstrame la tarjeta resultante (screenshot con el MCP `playwright` si el dev server está corriendo). No hagas commit.
