@@ -1,0 +1,66 @@
+# Perfil del portafolio (hero, sobre mí, skills, contacto).
+# Esquema: src/content/profile.schema.ts · Validación: npm run validate:entries
+# Cualquier texto con TODO es un pendiente: avisa en local/CI y FALLA el build en modo estricto
+# (Amplify o STRICT_CONTENT=1). En campos con formato, el placeholder es "TODO" o "TODO: <nota>".
+
+name: Andrés Hernández
+
+role:
+  es: AppSec / DevSecOps · Red Team
+  en: AppSec / DevSecOps · Red Team
+
+pitch:
+  es: 'TODO: pitch de una línea'
+  en: 'TODO: one-line pitch'
+
+bio:
+  es:
+    - 'TODO: párrafo 1 de la bio'
+  en:
+    - 'TODO: bio paragraph 1'
+
+location:
+  label:
+    es: Colombia
+    en: Colombia
+  timezone: America/Bogota
+
+availability:
+  status: available
+  label:
+    es: Disponible · Colombia y remoto LATAM
+    en: Available · Colombia and remote LATAM
+
+email: 'TODO: email público de contacto'
+
+links:
+  github: https://github.com/andrured
+  linkedin: 'TODO: URL de LinkedIn'
+
+languages:
+  - code: es
+    name: { es: Español, en: Spanish }
+    level: native
+  - code: en
+    name: { es: Inglés, en: English }
+    level: 'TODO: nivel MCER (A1–C2)'
+
+# Rutas relativas, sin "/" inicial. Los PDF van en public/cv/.
+cv:
+  es: 'TODO: cv/nombre-es.pdf'
+  en: 'TODO: cv/nombre-en.pdf'
+
+# Los tags deben escribirse exactamente igual que en los `tags` de entries.yaml.
+skills:
+  - id: offensive
+    label: { es: Ofensiva, en: Offensive security }
+    tags: ['TODO']
+  - id: appsec-devsecops
+    label: { es: AppSec / DevSecOps, en: AppSec / DevSecOps }
+    tags: ['TODO']
+  - id: development
+    label: { es: Desarrollo, en: Development }
+    tags: ['TODO']
+  - id: cloud-infra
+    label: { es: Cloud e infra, en: Cloud & infrastructure }
+    tags: ['TODO']
