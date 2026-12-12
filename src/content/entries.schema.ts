@@ -41,6 +41,14 @@ export const entrySchema = z
     date: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'La fecha debe ser YYYY-MM'),
     title: bilingual(),
     summary: bilingual(140),
+    // Hasta 3 puntos clave por idioma; solo los muestran las tarjetas destacadas.
+    highlights: z
+      .strictObject({
+        es: z.array(text.max(120)).min(1).max(3),
+        en: z.array(text.max(120)).min(1).max(3),
+      })
+      .refine((h) => h.es.length === h.en.length, 'es y en deben tener el mismo número de puntos')
+      .optional(),
     // Rutas relativas, SIN "/" inicial: cada locale (/es/, /en/) lleva su copia de public/.
     // El formato exacto según `type` se valida abajo, en superRefine.
     preview: z.strictObject({

@@ -1,0 +1,108 @@
+<article [class]="articleClasses()" [attr.aria-labelledby]="titleId()">
+  <div class="spotlight" aria-hidden="true"></div>
+
+  <div [class]="mediaClasses()">
+    <div
+      class="absolute inset-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-focus-within/card:scale-102 motion-safe:group-hover/card:scale-102"
+    >
+      <ng-content select="[appEntryMedia]">
+        <img
+          [ngSrc]="imageSrc()"
+          width="640"
+          height="400"
+          [class]="imageClasses()"
+          i18n-alt="@@ui.entry.previewAlt"
+          alt="Vista previa de {{ title() }}"
+        />
+      </ng-content>
+    </div>
+    @if (videoSrc(); as src) {
+      <video
+        #preview
+        class="absolute inset-0 size-full object-cover opacity-0 motion-safe:transition-opacity motion-safe:duration-150 motion-safe:ease-out motion-reduce:hidden"
+        [class.opacity-100]="videoPlaying()"
+        [src]="src"
+        [muted]="true"
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        tabindex="-1"
+        (playing)="videoPlaying.set(true)"
+      ></video>
+    }
+  </div>
+
+  <div [class]="contentClasses()">
+    <p class="meta flex items-center gap-2">
+      <span
+        class="size-1.5 shrink-0 rounded-full"
+        [class]="isSecurity() ? 'bg-accent' : 'bg-dev'"
+        aria-hidden="true"
+      ></span>
+      <span class="sr-only">{{ categoryLabel() }}</span>
+      <app-badge [type]="entry().type" />
+      <span aria-hidden="true">·</span>
+      <time [attr.datetime]="entry().date">{{ dateLabel() }}</time>
+    </p>
+
+    <h3 class="text-h3 font-medium text-fg" [id]="titleId()">
+      @if (primary(); as main) {
+        <app-external-link variant="title" [href]="main.href" [label]="title()" />
+      } @else {
+        {{ title() }}
+      }
+    </h3>
+
+    <p class="text-secondary text-fg-muted">{{ summary() }}</p>
+
+    @if (highlights().length) {
+      <ul class="flex flex-col gap-1.5 text-secondary text-fg-muted">
+        @for (point of highlights(); track point) {
+          <li class="flex gap-2">
+            <span class="mt-2 size-1 shrink-0 bg-line-strong" aria-hidden="true"></span>
+            <span>{{ point }}</span>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (visibleTags().length) {
+      <ul
+        class="flex flex-wrap items-center gap-1.5"
+        aria-label="Etiquetas"
+        i18n-aria-label="@@ui.entry.tags"
+      >
+        @for (tag of visibleTags(); track tag) {
+          <li><app-tag>{{ tag }}</app-tag></li>
+        }
+        @if (extraTags() > 0) {
+          <li class="meta">
+            <span aria-hidden="true">+{{ extraTags() }}</span>
+            <span class="sr-only" i18n="@@ui.entry.moreTags"
+              >{extraTags(), plural, =1 {1 etiqueta más} other {{{ extraTags() }} etiquetas más}}</span
+            >
+          </li>
+        }
+      </ul>
+    }
+
+    @if (mitre().length) {
+      <ul
+        class="flex flex-wrap items-center gap-1.5"
+        aria-label="Técnicas ATT&amp;CK"
+        i18n-aria-label="@@ui.entry.techniques"
+      >
+        @for (id of mitre(); track id) {
+          <li><app-mitre-chip [techniqueId]="id" /></li>
+        }
+      </ul>
+    }
+
+    <ul class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3">
+      @for (action of actions(); track action.key) {
+        <li><app-external-link [href]="action.href" [label]="action.label" /></li>
+      }
+    </ul>
+  </div>
+</article>

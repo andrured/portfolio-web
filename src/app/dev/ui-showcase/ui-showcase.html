@@ -1,0 +1,132 @@
+<main class="mx-auto flex max-w-page flex-col gap-12 px-4 py-12 md:px-6 md:py-[72px]">
+  <header class="flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <p class="meta">dev / ui</p>
+      <h1 class="mt-2 text-hero font-medium tracking-[-0.02em]">UI showcase</h1>
+      <p class="mt-2 text-secondary text-fg-muted">
+        Primitivos del design system con datos falsos. Solo desarrollo, no se despliega.
+      </p>
+    </div>
+    <app-lang-toggle />
+  </header>
+
+  <section aria-labelledby="sc-tokens" class="flex flex-col gap-6">
+    <app-section-header index="01" label="TOKENS" heading="Color y tipografía" headingId="sc-tokens" />
+    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+      @for (name of colors; track name) {
+        <li class="flex flex-col gap-2">
+          <span
+            class="h-12 rounded-md border border-line-strong"
+            [style.background-color]="'var(--color-' + name + ')'"
+          ></span>
+          <span class="meta">{{ name }}</span>
+        </li>
+      }
+    </ul>
+    <div class="flex flex-col gap-2 rounded-lg border border-line bg-surface-1 p-4">
+      <p class="text-hero font-medium tracking-[-0.02em]">Hero 40/44</p>
+      <p class="text-h2 font-medium">H2 sección 28/34</p>
+      <p class="text-h3 font-medium">H3 tarjeta 18/24</p>
+      <p class="text-body">Cuerpo 15/24: párrafos de lectura continua.</p>
+      <p class="text-secondary text-fg-muted">Secundario 14/20: resúmenes.</p>
+      <p class="meta">Metadata 12/16 mono · T1558.003 · 2026-03</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <span class="rounded-sm border border-line px-3 py-2">rounded-sm</span>
+      <span class="rounded-md border border-line px-3 py-2">rounded-md</span>
+      <span class="rounded-lg border border-line px-3 py-2">rounded-lg</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="sc-button" class="flex flex-col gap-6">
+    <app-section-header index="02" label="BUTTON" heading="Botones" headingId="sc-button" />
+    <div class="flex flex-wrap items-center gap-3">
+      <button appButton variant="primary" type="button">Primary</button>
+      <button appButton variant="secondary" type="button">Secondary</button>
+      <button appButton variant="ghost" type="button">Ghost</button>
+      <button appButton variant="primary" type="button" disabled>Primary</button>
+      <button appButton variant="secondary" type="button" disabled>Secondary</button>
+      <button appButton variant="ghost" type="button" disabled>Ghost</button>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <a appButton variant="primary" href="https://example.com">Primary a</a>
+      <a appButton variant="secondary" href="https://example.com">Secondary a</a>
+      <a appButton variant="ghost" href="https://example.com">Ghost a</a>
+      <a appButton variant="secondary" aria-disabled="true">Disabled a</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="sc-chips" class="flex flex-col gap-6">
+    <app-section-header
+      index="03"
+      label="BADGE / TAG / MITRE"
+      heading="Etiquetas"
+      lead="Pasa el puntero o enfoca con teclado un chip ATT&amp;CK para ver el nombre. Esc lo descarta."
+      headingId="sc-chips"
+    />
+    <div class="flex flex-wrap items-center gap-3">
+      <app-badge type="project" />
+      <app-badge type="writeup" />
+      <app-badge type="lab" />
+      <app-badge type="cert" />
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <app-tag>Angular</app-tag>
+      <app-tag>TypeScript</app-tag>
+      <app-tag>Active Directory</app-tag>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <app-mitre-chip techniqueId="T1558.003" />
+      <app-mitre-chip techniqueId="T1003.006" />
+      <app-mitre-chip techniqueId="T1190" />
+      <app-mitre-chip techniqueId="T9999.001" />
+    </div>
+  </section>
+
+  <section aria-labelledby="sc-stat" class="flex flex-col gap-6">
+    <app-section-header index="04" label="STAT" heading="Métricas" headingId="sc-stat" />
+    <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
+      <app-stat [value]="3" label="Certificaciones" />
+      <app-stat [value]="42" label="Labs documentados" />
+      <app-stat [value]="7" label="Proyectos" />
+      <app-stat [value]="58" label="Técnicas ATT&amp;CK" />
+    </div>
+  </section>
+
+  <section aria-labelledby="sc-links" class="flex flex-col gap-6">
+    <app-section-header
+      index="05"
+      label="EXTERNAL LINK"
+      heading="Enlaces externos"
+      lead="El cuarto enlace usa http:// y no debe renderizarse."
+      headingId="sc-links"
+    />
+    <div class="flex flex-wrap items-center gap-4">
+      <app-external-link href="https://example.com" label="Inline" />
+      <app-external-link href="https://example.com" label="Botón" variant="button" />
+      <app-external-link href="http://example.com" label="Inseguro (http)" />
+      <app-external-link href="javascript:void(0)" label="Inseguro (javascript)" />
+    </div>
+  </section>
+
+  <section aria-labelledby="sc-cards" class="flex flex-col gap-6">
+    <app-section-header
+      index="06"
+      label="ENTRY CARD"
+      heading="Tarjetas"
+      lead="Bento 3/2/1 columnas; las destacadas ocupan 2."
+      headingId="sc-cards"
+    />
+    <ul class="grid grid-flow-dense grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      @for (entry of entries; track entry.id) {
+        <li class="contents">
+          <app-entry-card [entry]="entry">
+            <div appEntryMedia class="placeholder">
+              <span class="meta">{{ entry.id }}</span>
+            </div>
+          </app-entry-card>
+        </li>
+      }
+    </ul>
+  </section>
+</main>
