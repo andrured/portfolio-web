@@ -65,7 +65,8 @@ Fuente de verdad del tipo: `entries.schema.ts`. Resumen:
 Fuente de verdad: `profile.schema.ts`. Contiene el nombre, y en `{ es, en }` el rol, el pitch, la bio (1 a 3 párrafos) y la disponibilidad. También la ubicación (con zona horaria IANA), el email, los links (`github` y `linkedin` obligatorios, todos `https://`), los idiomas (nivel MCER), el CV (`cv/<archivo>.pdf` en ES y EN) y los skills por grupo.
 
 - Los **tags de skills** usan exactamente el mismo texto que los `tags` de `entries.yaml`. Si un tag solo difiere en mayúsculas o espacios, el validador falla. Si un skill todavía no tiene ninguna entrada que lo evidencie, el validador solo avisa.
-- **Placeholders `TODO`**: cualquier texto con `TODO` se acepta como pendiente. Si queda alguno, el validador avisa en local y en CI, pero **falla en Amplify** (cuando existe `AWS_BRANCH`). Así no se despliega un perfil a medias.
+- **Placeholders `TODO`**: cualquier texto con `TODO` cuenta como pendiente. En los campos con formato (email, URL, zona horaria, nivel, CV), el placeholder tiene que ser exactamente `TODO` o `TODO: <nota>`, sin `< > " ' \``. Si queda alguno, el validador avisa en local y en CI, pero **falla en modo estricto**: en Amplify (cuando existe `AWS_BRANCH`) o con `STRICT_CONTENT=1`. Así no se despliega un perfil a medias. La UI nunca enlaza ni muestra un valor placeholder.
+- **URLs**: solo `https://`, sin usuario ni contraseña embebidos (`https://github.com@evil.com`) y sin espacios. Se aplica en `entries.yaml` y en `profile.yaml`.
 
 ## Reglas de código
 

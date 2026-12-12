@@ -3,16 +3,24 @@ import { z } from 'zod';
 /**
  * Fuente de verdad del tipo de `profile.yaml`. Lo valida `scripts/validate-content.mjs` en `prebuild`.
  *
- * Placeholders: cualquier texto con `TODO` se acepta como pendiente, incluso en campos con formato
- * (email, URL, zona horaria, CV). El validador avisa en local/CI y falla en Amplify (`AWS_BRANCH`).
+ * Placeholders: en los campos con formato (email, URL, zona horaria, nivel, CV) se acepta en su lugar
+ * un placeholder ESTRICTO: exactamente `TODO` o `TODO: <nota>`, sin `< > " ' \``. Así un placeholder no
+ * puede colar un `javascript:…` ni HTML. Cualquier `TODO` en cualquier texto cuenta como pendiente: el
+ * validador avisa en local/CI y falla en modo estricto (Amplify o STRICT_CONTENT=1).
+ * La UI nunca debe enlazar ni mostrar un valor que cumpla `TODO_PLACEHOLDER`.
  *
  * Los helpers se duplican a propósito con `entries.schema.ts`: Node (type stripping) solo puede importar
  * otro `.ts` con la extensión explícita, y el tsconfig de Angular no lo permite.
  */
 
+/** Detecta pendientes en cualquier texto (bio, pitch…). */
 export const TODO_PATTERN = /\bTODO\b/;
+/** Único formato que puede sustituir a un valor con formato. */
+export const TODO_PLACEHOLDER = /^TODO(: [^<>"'`]*)?$/;
 
-const todo = z.string().regex(TODO_PATTERN);
+const todo = z
+  .string()
+  .regex(TODO_PLACEHOLDER, 'Placeholder inválido: usa "TODO" o "TODO: <nota>" sin < > " \' `');
 const orTodo = <T extends z.ZodType>(schema: T) => z.union([schema, todo]);
 
 const text = z.string().trim().min(1);
@@ -24,7 +32,22 @@ const bilingual = (max?: number) => {
 
 const kebab = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Debe ser kebab-case');
 
-const httpsUrl = orTodo(z.url({ protocol: /^https$/, error: 'Solo se permiten URLs https://' }));
+/** https, sin credenciales embebidas (`https://github.com@evil.com`) ni espacios. Igual que en entries.schema.ts. */
+const safeHttpsUrl = z
+  .url({ protocol: /^https$/, error: 'Solo se permiten URLs https://' })
+  .refine(hasNoCredentialsOrSpaces, 'La URL no puede llevar usuario/contraseña ni espacios');
+
+const httpsUrl = orTodo(safeHttpsUrl);
+
+function hasNoCredentialsOrSpaces(value: string): boolean {
+  if (/\s/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return url.username === '' && url.password === '';
+  } catch {
+    return false;
+  }
+}
 
 const timeZones = new Set(Intl.supportedValuesOf('timeZone'));
 const timeZone = orTodo(

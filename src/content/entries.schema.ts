@@ -9,7 +9,20 @@ const bilingual = (max?: number) => {
   return z.strictObject({ es: field, en: field });
 };
 
-const httpsUrl = z.url({ protocol: /^https$/, error: 'Solo se permiten URLs https://' });
+/** https, sin credenciales embebidas (`https://github.com@evil.com`) ni espacios. Igual que en profile.schema.ts. */
+const httpsUrl = z
+  .url({ protocol: /^https$/, error: 'Solo se permiten URLs https://' })
+  .refine(hasNoCredentialsOrSpaces, 'La URL no puede llevar usuario/contraseña ni espacios');
+
+function hasNoCredentialsOrSpaces(value: string): boolean {
+  if (/\s/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return url.username === '' && url.password === '';
+  } catch {
+    return false;
+  }
+}
 
 /** Carpeta en public/ y extensiones permitidas. `.png` en previews es solo fallback temporal (skill add-entry). */
 const PREVIEW_IMAGE = ['previews', ['avif', 'webp', 'png']] as const;

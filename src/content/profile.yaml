@@ -1,6 +1,7 @@
 # Perfil del portafolio (hero, sobre mí, skills, contacto).
 # Esquema: src/content/profile.schema.ts · Validación: npm run validate:entries
-# Cualquier texto con TODO es un placeholder: avisa en local/CI y FALLA el build en Amplify.
+# Cualquier texto con TODO es un pendiente: avisa en local/CI y FALLA el build en modo estricto
+# (Amplify o STRICT_CONTENT=1). En campos con formato, el placeholder es "TODO" o "TODO: <nota>".
 
 name: Andrés Hernández
 
@@ -46,8 +47,8 @@ languages:
 
 # Rutas relativas, sin "/" inicial. Los PDF van en public/cv/.
 cv:
-  es: 'TODO: cv/<archivo>-es.pdf'
-  en: 'TODO: cv/<archivo>-en.pdf'
+  es: 'TODO: cv/nombre-es.pdf'
+  en: 'TODO: cv/nombre-en.pdf'
 
 # Los tags deben escribirse exactamente igual que en los `tags` de entries.yaml.
 skills:

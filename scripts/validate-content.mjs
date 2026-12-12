@@ -2,18 +2,24 @@
 // Valida src/content/entries.yaml y profile.yaml contra sus esquemas Zod, comprueba que existan
 // los archivos referenciados y cruza los tags de skills con los de entries.
 //
-// Placeholders TODO: avisan en local y en CI; fallan en Amplify, que define AWS_BRANCH en cada build
-// (https://docs.aws.amazon.com/amplify/hosting/userguide/environment-variables.html).
+// Placeholders TODO: avisan por defecto (local, CI de PRs) y FALLAN en modo estricto, que se activa:
+//   - en Amplify, que define AWS_BRANCH en cada build
+//     (https://docs.aws.amazon.com/amplify/hosting/userguide/environment-variables.html);
+//   - con STRICT_CONTENT=1, para cualquier otro entorno que despliegue o para el workflow de main.
 //
 // Node >= 22.18 importa los esquemas .ts directamente (type stripping).
 import { readFile, access } from 'node:fs/promises';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { entriesSchema } from '../src/content/entries.schema.ts';
-import { profileSchema, TODO_PATTERN } from '../src/content/profile.schema.ts';
+import { profileSchema, TODO_PATTERN, TODO_PLACEHOLDER } from '../src/content/profile.schema.ts';
 
 const root = new URL('../', import.meta.url);
-const inAmplify = Boolean(process.env.AWS_BRANCH);
+const strictReason = process.env.AWS_BRANCH
+  ? `build de Amplify, rama ${process.env.AWS_BRANCH}`
+  : process.env.STRICT_CONTENT === '1'
+    ? 'STRICT_CONTENT=1'
+    : null;
 
 const errors = [];
 const warnings = [];
@@ -30,6 +36,7 @@ async function load(path, schema) {
 
 const indent = (text) => text.replace(/^/gm, '    ');
 const isTodo = (value) => typeof value === 'string' && TODO_PATTERN.test(value);
+const isPlaceholder = (value) => typeof value === 'string' && TODO_PLACEHOLDER.test(value);
 const normalize = (tag) => tag.trim().toLowerCase().replace(/\s+/g, ' ');
 
 /** Rutas (a.b[0].c) de todos los strings con TODO. */
@@ -61,7 +68,7 @@ for (const entry of entries.data ?? []) {
   }
 }
 for (const [lang, file] of Object.entries(profile.data?.cv ?? {})) {
-  if (!isTodo(file) && !(await exists(file)))
+  if (!isPlaceholder(file) && !(await exists(file)))
     errors.push(`profile.yaml › cv.${lang}: falta public/${file}`);
 }
 
@@ -84,7 +91,7 @@ if (entries.data && profile.data) {
 
   for (const group of profile.data.skills) {
     for (const tag of group.tags) {
-      if (isTodo(tag)) continue;
+      if (isPlaceholder(tag)) continue;
       const match = canonical.get(normalize(tag));
       if (match === undefined) {
         warnings.push(
@@ -106,10 +113,8 @@ const todos = [
 ];
 if (todos.length > 0) {
   const message = `${todos.length} placeholder(s) TODO pendientes:\n${indent(todos.join('\n'))}`;
-  if (inAmplify)
-    errors.push(
-      `${message}\n    (build de Amplify, rama ${process.env.AWS_BRANCH}: no se despliega con TODO)`,
-    );
+  if (strictReason)
+    errors.push(`${message}\n    (modo estricto por ${strictReason}: no se despliega con TODO)`);
   else warnings.push(message);
 }
 
