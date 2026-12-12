@@ -18,7 +18,9 @@
     "preextract-i18n": "node scripts/validate-content.mjs --quiet",
     "extract-i18n": "ng extract-i18n",
     "check": "npm run validate:entries && npm run lint && npm run typecheck && npm test",
-    "optimize:photo": "node scripts/optimize-photo.mjs"
+    "optimize:photo": "node scripts/optimize-photo.mjs",
+    "capture:preview": "node scripts/capture-preview.mjs",
+    "render:cover": "node scripts/render-cover.mjs"
   },
   "private": true,
   "packageManager": "npm@11.13.0",
@@ -47,6 +49,7 @@
     "angular-eslint": "22.8.0",
     "eslint": "^10.14.0",
     "jsdom": "^31.0.0",
+    "playwright": "1.66.0",
     "postcss": "^8.5.3",
     "prettier": "^3.8.1",
     "sharp": "0.35.6",
