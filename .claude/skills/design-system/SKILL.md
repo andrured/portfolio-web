@@ -31,7 +31,20 @@ description: Dirección visual, tokens, tipografía, layout, componentes y regla
   --radius-md: 8px;
   --radius-lg: 12px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Escala tipográfica: clases text-hero, text-h2, text-h3, text-body, text-secondary, text-meta */
+  --text-hero: 40px;      --text-hero--line-height: 44px;
+  --text-h2: 28px;        --text-h2--line-height: 34px;
+  --text-h3: 18px;        --text-h3--line-height: 24px;
+  --text-body: 15px;      --text-body--line-height: 24px;
+  --text-secondary: 14px; --text-secondary--line-height: 20px;
+  --text-meta: 12px;      --text-meta--line-height: 16px;
+
+  --container-page: 1200px; /* max-w-page */
 }
+
+/* Utilidad `meta`: mono + text-meta + uppercase + tracking 0.06em + fg-subtle */
+@utility meta { /* ver src/styles.css */ }
 ```
 
 Contraste verificado (WCAG): `fg` ≥ 13:1, `fg-muted` ≥ 6.2:1 y `accent` ≥ 7.7:1 en todas las superficies. `fg-subtle` pasa 4.5:1 en `bg`, `surface-1` y `surface-2`, pero **no** en `surface-3`: ahí no lo uses para texto. `accent-fg` sobre `accent`: 9:1.

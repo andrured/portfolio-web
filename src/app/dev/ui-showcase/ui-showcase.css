@@ -1,0 +1,11 @@
+/* Placeholder de media: rejilla de líneas sobre surface-2, sin color ni degradados cromáticos. */
+.placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-surface-2);
+  background-image:
+    repeating-linear-gradient(0deg, var(--color-line) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, var(--color-line) 0 1px, transparent 1px 24px);
+}

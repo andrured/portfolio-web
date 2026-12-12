@@ -18,6 +18,74 @@
         <source> AppSec / DevSecOps · Red Team </source>
         <target> AppSec / DevSecOps · Red Team </target>
       </trans-unit>
+      <trans-unit id="ui.badge.project" datatype="html">
+        <source>Proyecto</source>
+        <target>Project</target>
+      </trans-unit>
+      <trans-unit id="ui.badge.writeup" datatype="html">
+        <source>Write-up</source>
+        <target>Write-up</target>
+      </trans-unit>
+      <trans-unit id="ui.badge.lab" datatype="html">
+        <source>Lab</source>
+        <target>Lab</target>
+      </trans-unit>
+      <trans-unit id="ui.badge.cert" datatype="html">
+        <source>Certificación</source>
+        <target>Certification</target>
+      </trans-unit>
+      <trans-unit id="ui.entry.previewAlt" datatype="html">
+        <source>Vista previa de <x id="INTERPOLATION" equiv-text="{{ title() }}"/></source>
+        <target>Preview of <x id="INTERPOLATION" equiv-text="{{ title() }}"/></target>
+      </trans-unit>
+      <trans-unit id="ui.entry.tags" datatype="html">
+        <source>Etiquetas</source>
+        <target>Tags</target>
+      </trans-unit>
+      <trans-unit id="ui.entry.moreTags" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 etiqueta más} other {<x id="INTERPOLATION"/> etiquetas más}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 more tag} other {<x id="INTERPOLATION"/> more tags}}</target>
+      </trans-unit>
+      <trans-unit id="ui.entry.techniques" datatype="html">
+        <source>Técnicas ATT&amp;CK</source>
+        <target>ATT&amp;CK techniques</target>
+      </trans-unit>
+      <trans-unit id="ui.entry.link.demo" datatype="html">
+        <source>Demo</source>
+        <target>Demo</target>
+      </trans-unit>
+      <trans-unit id="ui.entry.link.repo" datatype="html">
+        <source>Código</source>
+        <target>Code</target>
+      </trans-unit>
+      <trans-unit id="ui.entry.link.docs" datatype="html">
+        <source>Docs</source>
+        <target>Docs</target>
+      </trans-unit>
+      <trans-unit id="ui.entry.link.verify" datatype="html">
+        <source>Verificar</source>
+        <target>Verify</target>
+      </trans-unit>
+      <trans-unit id="ui.entry.category.security" datatype="html">
+        <source>Seguridad</source>
+        <target>Security</target>
+      </trans-unit>
+      <trans-unit id="ui.entry.category.dev" datatype="html">
+        <source>Desarrollo</source>
+        <target>Development</target>
+      </trans-unit>
+      <trans-unit id="ui.externalLink.newTab" datatype="html">
+        <source>(abre en otra pestaña)</source>
+        <target>(opens in a new tab)</target>
+      </trans-unit>
+      <trans-unit id="ui.langToggle.label" datatype="html">
+        <source>Idioma</source>
+        <target>Language</target>
+      </trans-unit>
+      <trans-unit id="ui.mitre.label" datatype="html">
+        <source>Técnica ATT&amp;CK <x id="id" equiv-text="id"/> — <x id="name" equiv-text="name"/></source>
+        <target>ATT&amp;CK technique <x id="id" equiv-text="id"/> — <x id="name" equiv-text="name"/></target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

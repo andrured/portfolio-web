@@ -1,0 +1,25 @@
+/* Spotlight: capa radial que sigue al puntero (--x/--y en el host). Solo con movimiento permitido. */
+.spotlight {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spotlight {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      240px circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in srgb, var(--color-fg) 6%, transparent),
+      transparent 70%
+    );
+    transition: opacity 200ms var(--ease-out);
+  }
+
+  :host(:hover) .spotlight {
+    opacity: 1;
+  }
+}

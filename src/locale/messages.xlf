@@ -6,7 +6,7 @@
         <source>Andrés Hernández · AppSec / DevSecOps · Red Team</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.routes.ts</context>
-          <context context-type="linenumber">7</context>
+          <context context-type="linenumber">8</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.meta" datatype="html">
@@ -28,6 +28,125 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/home/home.ts</context>
           <context context-type="linenumber">15,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.badge.project" datatype="html">
+        <source>Proyecto</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/badge.ts</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.badge.writeup" datatype="html">
+        <source>Write-up</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/badge.ts</context>
+          <context context-type="linenumber">6</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.badge.lab" datatype="html">
+        <source>Lab</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/badge.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.badge.cert" datatype="html">
+        <source>Certificación</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/badge.ts</context>
+          <context context-type="linenumber">8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.entry.previewAlt" datatype="html">
+        <source>Vista previa de <x id="INTERPOLATION" equiv-text="{{ title() }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/entry-card.html</context>
+          <context context-type="linenumber">15,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.entry.tags" datatype="html">
+        <source>Etiquetas</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/entry-card.html</context>
+          <context context-type="linenumber">62,63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.entry.moreTags" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 etiqueta más} other {<x id="INTERPOLATION"/> etiquetas más}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/entry-card.html</context>
+          <context context-type="linenumber">72,74</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.entry.techniques" datatype="html">
+        <source>Técnicas ATT&amp;CK</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/entry-card.html</context>
+          <context context-type="linenumber">82,83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.entry.link.demo" datatype="html">
+        <source>Demo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/entry-card.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.entry.link.repo" datatype="html">
+        <source>Código</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/entry-card.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.entry.link.docs" datatype="html">
+        <source>Docs</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/entry-card.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.entry.link.verify" datatype="html">
+        <source>Verificar</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/entry-card.ts</context>
+          <context context-type="linenumber">27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.entry.category.security" datatype="html">
+        <source>Seguridad</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/entry-card.ts</context>
+          <context context-type="linenumber">68</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.entry.category.dev" datatype="html">
+        <source>Desarrollo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/entry-card.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.externalLink.newTab" datatype="html">
+        <source>(abre en otra pestaña)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/external-link.ts</context>
+          <context context-type="linenumber">43,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.langToggle.label" datatype="html">
+        <source>Idioma</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/lang-toggle.ts</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="ui.mitre.label" datatype="html">
+        <source>Técnica ATT&amp;CK <x id="id" equiv-text="id"/> — <x id="name" equiv-text="name"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/ui/mitre-chip.ts</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
     </body>
