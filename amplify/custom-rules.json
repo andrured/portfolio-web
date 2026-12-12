@@ -1,0 +1,32 @@
+[
+  {
+    "source": "/",
+    "target": "/es/",
+    "status": "301",
+    "condition": null
+  },
+  {
+    "source": "/.well-known/security.txt",
+    "target": "/es/.well-known/security.txt",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/en/<*>",
+    "target": "/en/404/index.html",
+    "status": "404",
+    "condition": null
+  },
+  {
+    "source": "/es/<*>",
+    "target": "/es/404/index.html",
+    "status": "404",
+    "condition": null
+  },
+  {
+    "source": "/<*>",
+    "target": "/es/404/index.html",
+    "status": "404",
+    "condition": null
+  }
+]

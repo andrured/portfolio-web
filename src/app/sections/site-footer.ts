@@ -1,11 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { injectLang } from '../core/locale';
 
-/**
- * Pie de página: nombre y fecha del último build.
- * TODO(fase hardening de Amplify): enlazar `/.well-known/security.txt` cuando exista; hasta entonces
- * no se enlaza para no apuntar a un 404.
- */
+/** Pie de página: nombre, fecha del último build y enlace a la política de seguridad. */
 @Component({
   selector: 'app-site-footer',
   template: `
@@ -16,6 +12,17 @@ import { injectLang } from '../core/locale';
       <p class="meta">
         <span i18n="@@home.footer.build">Último build</span>
         <time [attr.datetime]="builtAt()"> · {{ builtLabel() }}</time>
+      </p>
+      <!--
+        Ruta ABSOLUTA a propósito (única excepción a la regla de rutas relativas): security.txt vive en
+        la raíz del sitio (RFC 9116), no bajo /es/ ni /en/; Amplify lo sirve con un rewrite.
+      -->
+      <p class="meta">
+        <a class="underline-offset-4 hover:text-fg hover:underline" href="/.well-known/security.txt"
+          >security.txt<span class="sr-only" i18n="@@home.footer.security.hint">
+            (política de divulgación de vulnerabilidades)</span
+          ></a
+        >
       </p>
     </div>
   `,

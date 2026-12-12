@@ -1,0 +1,43 @@
+# Build de AWS Amplify Hosting (sitio estático, SSG con @angular/ssr outputMode "static").
+#
+# Se usa Amplify Hosting y no el nuevo AWS Amplify (Gen 3) porque, para un sitio estático, Gen 3 no
+# permite headers propios ni una página 404 propia ("A static site can't set custom headers"):
+#   https://docs.aws.amazon.com/amplify/latest/userguide/migrate-app.html
+#
+# Referencias (Amplify Hosting User Guide):
+# - Sintaxis del buildspec (env.variables, phases, artifacts, cache):
+#   https://docs.aws.amazon.com/amplify/hosting/userguide/yml-specification-syntax.html
+# - Node.js con `nvm use` en preBuild; la imagen Amazon Linux 2023 soporta Node 22 y 24:
+#   https://docs.aws.amazon.com/amplify/hosting/userguide/troubleshooting-general.html#update-node-version
+# - Caché de npm con `npm ci --cache .npm --prefer-offline`:
+#   https://docs.aws.amazon.com/amplify/hosting/userguide/custom-build-instance.html
+#
+# Los headers de seguridad NO van aquí: Amplify recomienda sacarlos del buildspec a customHttp.yml.
+# Las redirecciones y la 404 por idioma son "custom rules" de la app: ver amplify/custom-rules.json.
+version: 1
+env:
+  variables:
+    # Modo estricto del validador de contenido: falla con cualquier TODO o archivo faltante.
+    # (Amplify ya define AWS_BRANCH, que también lo activa; aquí queda explícito.)
+    STRICT_CONTENT: '1'
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm use 24
+        - node --version
+        - npm ci --cache .npm --prefer-offline
+    build:
+      commands:
+        - npm run build
+        # outputMode "static" deja un index.csr.html (shell sin prerender) por idioma: no se publica.
+        - find dist/portfolio-web/browser -name 'index.csr.html' -delete
+        - test -z "$(find dist/portfolio-web/browser -name 'index.csr.html')"
+        - test -f dist/portfolio-web/browser/es/.well-known/security.txt
+  artifacts:
+    baseDirectory: dist/portfolio-web/browser
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - .npm/**/*

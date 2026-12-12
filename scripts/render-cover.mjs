@@ -72,6 +72,52 @@ const data = {
   mitre: entry?.mitre ?? [],
 };
 
+/** Límites del fetch remoto: herramienta local, pero la URL puede venir pegada de cualquier parte. */
+const FETCH_LIMITS = { redirects: 3, timeoutMs: 10_000, maxBytes: 256 * 1024 };
+
+/**
+ * GET de texto con redirecciones manuales (cada salto se vuelve a validar con assertUrl, así un https
+ * no puede rebotar a http interno), timeout total y tope de tamaño leyendo el cuerpo por partes.
+ */
+async function fetchText(start) {
+  const signal = AbortSignal.timeout(FETCH_LIMITS.timeoutMs);
+  let current = assertUrl(start);
+  for (let hop = 0; ; hop++) {
+    let res;
+    try {
+      res = await fetch(current, { redirect: 'manual', signal });
+    } catch (err) {
+      fail(
+        `No pude leer ${current.href}: ${err.name === 'TimeoutError' ? 'timeout' : err.message}`,
+      );
+    }
+    if (res.status >= 300 && res.status < 400) {
+      const location = res.headers.get('location');
+      if (!location) fail(`Redirección sin Location desde ${current.href}`);
+      if (hop >= FETCH_LIMITS.redirects)
+        fail(`Demasiadas redirecciones (> ${FETCH_LIMITS.redirects})`);
+      await res.body?.cancel();
+      const next = assertUrl(new URL(location, current).href);
+      // localhost solo se acepta en la URL inicial (para probar un dev server), nunca tras un salto.
+      if (next.protocol !== 'https:') fail(`Redirección a un destino no https: ${next.href}`);
+      current = next;
+      continue;
+    }
+    if (!res.ok) fail(`No pude leer ${current.href} (HTTP ${res.status})`);
+    const declared = Number(res.headers.get('content-length') ?? 0);
+    if (declared > FETCH_LIMITS.maxBytes) fail(`Documento demasiado grande (${declared} bytes)`);
+    const chunks = [];
+    let total = 0;
+    for await (const chunk of res.body) {
+      total += chunk.length;
+      if (total > FETCH_LIMITS.maxBytes)
+        fail(`Documento demasiado grande (> ${FETCH_LIMITS.maxBytes} bytes)`);
+      chunks.push(chunk);
+    }
+    return Buffer.concat(chunks).toString('utf8');
+  }
+}
+
 // 2. Frontmatter del documento.
 if (values.url) {
   const url = assertUrl(values.url);
@@ -80,18 +126,25 @@ if (values.url) {
     url.hostname === 'github.com' && url.pathname.split('/')[3] === 'blob'
       ? `https://raw.githubusercontent.com${url.pathname.replace('/blob/', '/')}`
       : url.href;
-  const res = await fetch(raw, { redirect: 'follow' });
-  if (!res.ok) fail(`No pude leer ${raw} (HTTP ${res.status})`);
-  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(await res.text());
+  const text = await fetchText(raw);
+  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
   if (!match) fail(`${raw} no tiene frontmatter`);
-  const fm = parse(match[1]) ?? {};
+  let fm;
+  try {
+    // Pocos alias: un frontmatter legítimo no los necesita y así se acota un "alias bomb".
+    fm = parse(match[1], { maxAliasCount: 10 }) ?? {};
+  } catch (err) {
+    fail(`Frontmatter inválido en ${raw}: ${err.message}`);
+  }
+  if (typeof fm !== 'object' || Array.isArray(fm)) fail(`Frontmatter inválido en ${raw}`);
+  const str = (v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
   // Mismo criterio que "Contenido sensible" de CLAUDE.md: nada de máquinas o labs activos.
   if (fm.status === 'active')
     fail('El documento tiene status: active; no se publica ni se le hace portada.');
-  data.title = fm.title ?? data.title;
-  data.type = DOC_TYPE[fm.type] ?? data.type ?? 'writeup';
-  data.platform = fm.platform ?? data.platform;
-  data.mitre = Array.isArray(fm.mitre) ? fm.mitre : data.mitre;
+  data.title = str(fm.title) ?? data.title;
+  data.type = DOC_TYPE[str(fm.type)] ?? data.type ?? 'writeup';
+  data.platform = str(fm.platform) ?? data.platform;
+  data.mitre = Array.isArray(fm.mitre) ? fm.mitre.map(String) : data.mitre;
   data.category ??= 'security';
 }
 

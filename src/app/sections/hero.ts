@@ -1,5 +1,5 @@
 import { DOCUMENT, NgOptimizedImage } from '@angular/common';
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, input, signal } from '@angular/core';
 import type { Entry } from '../../content/entries.schema';
 import type { Profile } from '../../content/profile.schema';
 import { injectLang, isPlaceholder, type Lang } from '../core/locale';
@@ -54,6 +54,11 @@ export class Hero {
 
   protected readonly lang: Lang = injectLang();
   private readonly document = inject(DOCUMENT);
+  private copiedTimer: number | undefined;
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.clearCopiedTimer());
+  }
 
   protected readonly photoSize = PHOTO_SIZE;
   protected readonly avif = computed(() => srcset(this.photoVariants(), 'avif'));
@@ -117,12 +122,20 @@ export class Hero {
       await this.document.defaultView?.navigator.clipboard.writeText(email);
       this.copied.set(true);
       this.feedback.set($localize`:@@home.hero.copy.done:Email copiado al portapapeles.`);
-      this.document.defaultView?.setTimeout(() => this.copied.set(false), 2500);
+      this.clearCopiedTimer();
+      this.copiedTimer = this.document.defaultView?.setTimeout(() => this.copied.set(false), 2500);
     } catch {
       this.feedback.set(
         $localize`:@@home.hero.copy.fallback:No se pudo copiar; abriendo tu cliente de correo.`,
       );
       this.document.defaultView?.location.assign(`mailto:${email}`);
+    }
+  }
+
+  private clearCopiedTimer(): void {
+    if (this.copiedTimer !== undefined) {
+      this.document.defaultView?.clearTimeout(this.copiedTimer);
+      this.copiedTimer = undefined;
     }
   }
 
