@@ -9,6 +9,8 @@ import {
   parseProjectQuery,
   tacticCoverage,
   tagEvidence,
+  hasProjectGrid,
+  linkableTags,
   uniqueTechniques,
 } from './home-data';
 
@@ -177,5 +179,24 @@ describe('latestLab and tacticCoverage', () => {
 
   it('is all zeros without techniques', () => {
     expect(tacticCoverage([]).every((t) => t.count === 0)).toBe(true);
+  });
+});
+
+describe('linkableTags', () => {
+  const certOnly = [entry({ id: 'c', type: 'cert', tags: ['Kerberos'] })];
+
+  it('is empty when there is no project grid, even with tagged certs', () => {
+    expect(hasProjectGrid(certOnly)).toBe(false);
+    expect(linkableTags(certOnly).size).toBe(0);
+    expect(linkableTags([]).size).toBe(0);
+  });
+
+  it('includes every tag with results once the grid exists, certs included', () => {
+    const entries = [...certOnly, entry({ id: 'p', type: 'project', tags: ['Angular'] })];
+    const tags = linkableTags(entries);
+    expect(hasProjectGrid(entries)).toBe(true);
+    expect(tags.has('Angular')).toBe(true);
+    expect(tags.has('Kerberos')).toBe(true);
+    expect(tags.has('Nope')).toBe(false);
   });
 });

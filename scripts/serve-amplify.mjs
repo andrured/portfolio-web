@@ -17,9 +17,33 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const DIST = resolve(ROOT, 'dist/portfolio-web/browser');
 const { values } = parseArgs({ options: { port: { type: 'string', default: '4300' } } });
 
-const headers = (parse(await readFile(join(ROOT, 'customHttp.yml'), 'utf8')).customHeaders ?? [])
-  .filter((h) => h.pattern === '**')
-  .flatMap((h) => h.headers);
+/** Glob de customHttp.yml → RegExp sobre la ruta pedida: `**` cruza carpetas, `*` no. */
+function globToRegExp(glob) {
+  const escape = (text) => text.replace(/[.+?^${}()|[\]\\]/g, '\\$&');
+  const body = glob
+    .split('**')
+    .map((part) => part.split('*').map(escape).join('[^/]*'))
+    .join('.*');
+  return new RegExp(`^${body}$`);
+}
+
+const headerRules = (
+  parse(await readFile(join(ROOT, 'customHttp.yml'), 'utf8')).customHeaders ?? []
+).map((rule) => ({ test: globToRegExp(rule.pattern), headers: rule.headers }));
+
+/** Headers de todos los patrones que coinciden con la ruta. Amplify solo aplica Cache-Control a los 200. */
+function headersFor(pathname, status) {
+  const out = {};
+  for (const rule of headerRules) {
+    if (!rule.test.test(pathname)) continue;
+    for (const { key, value } of rule.headers) {
+      if (key.toLowerCase() === 'cache-control' && status !== 200) continue;
+      out[key] = value;
+    }
+  }
+  return out;
+}
+
 const rules = JSON.parse(await readFile(join(ROOT, 'amplify/custom-rules.json'), 'utf8'));
 
 const TYPES = {
@@ -55,10 +79,10 @@ async function resolveFile(pathname) {
 const matches = (source, pathname) =>
   source.endsWith('/<*>') ? pathname.startsWith(source.slice(0, -3)) : source === pathname;
 
-async function send(res, status, file) {
+async function send(res, status, file, pathname) {
   const body = await readFile(file);
   res.writeHead(status, {
-    ...Object.fromEntries(headers.map((h) => [h.key, h.value])),
+    ...headersFor(pathname, status),
     'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream',
   });
   res.end(body);
@@ -84,7 +108,7 @@ createServer(async (req, res) => {
         break;
       }
       if (rule.status === '404' && !(await resolveFile(pathname))) {
-        return await send(res, 404, await resolveFile(rule.target));
+        return await send(res, 404, await resolveFile(rule.target), pathname);
       }
     }
     const file = await resolveFile(pathname);
@@ -92,7 +116,7 @@ createServer(async (req, res) => {
       res.writeHead(404, { 'Content-Type': 'text/plain' });
       return res.end('404');
     }
-    await send(res, 200, file);
+    await send(res, 200, file, pathname);
   } catch (err) {
     res.writeHead(500, { 'Content-Type': 'text/plain' });
     console.error(err);

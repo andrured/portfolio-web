@@ -2,6 +2,10 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="es" target-language="en" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="app.skip" datatype="html">
+        <source>Saltar al contenido</source>
+        <target>Skip to content</target>
+      </trans-unit>
       <trans-unit id="notfound.title" datatype="html">
         <source>Página no encontrada</source>
         <target>Page not found</target>
