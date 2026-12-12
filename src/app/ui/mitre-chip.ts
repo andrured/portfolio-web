@@ -68,7 +68,7 @@ export class MitreChip {
   protected readonly label = computed(() => {
     const id = this.techniqueId();
     const name = this.name();
-    return name ? $localize`:@@ui.mitre.label:Técnica ATT&CK ${id}:id: — ${name}:name:` : null;
+    return name ? $localize`:@@ui.mitre.label:${id}:id: · ATT&CK: ${name}:name:` : null;
   });
 
   protected readonly tipState = computed(() =>

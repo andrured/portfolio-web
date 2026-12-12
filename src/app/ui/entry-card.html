@@ -42,6 +42,10 @@
       ></span>
       <span class="sr-only">{{ categoryLabel() }}</span>
       <app-badge [type]="entry().type" />
+      @if (entry().issuer; as issuer) {
+        <span aria-hidden="true">·</span>
+        <span>{{ issuer }}</span>
+      }
       <span aria-hidden="true">·</span>
       <time [attr.datetime]="entry().date">{{ dateLabel() }}</time>
     </p>

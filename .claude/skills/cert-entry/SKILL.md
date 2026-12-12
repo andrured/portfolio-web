@@ -29,8 +29,9 @@ Entrada: $ARGUMENTS
   category: security
   featured: true
   date: 'YYYY-MM'
+  issuer: '<emisor oficial>' # OBLIGATORIO en type: cert (≤ 60 caracteres), p. ej. CyberWarFare Labs; se muestra en la fila de metadata
   title: { es: '<nombre oficial>', en: '<nombre oficial>' }
-  summary: { es: 'Emisor · qué evalúa en una línea', en: 'Issuer · what it assesses in one line' }
+  summary: { es: 'Qué evalúa en una línea', en: 'What it assesses in one line' } # el emisor ya va en `issuer`
   preview: { image: 'certs/<id>.png' } # relativo, SIN "/" inicial (png | svg | webp | avif)
   links: { verify: 'https://…', docs: 'https://github.com/<usuario>/writeups/tree/main/certs/<id>' }
   tags: [herramientas o áreas]

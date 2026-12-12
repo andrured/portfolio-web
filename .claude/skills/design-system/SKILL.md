@@ -33,8 +33,8 @@ description: Dirección visual, tokens, tipografía, layout, componentes y regla
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   /* Escala tipográfica: clases text-hero, text-h2, text-h3, text-body, text-secondary, text-meta */
-  --text-hero: 40px;
-  --text-hero--line-height: 44px;
+  --text-hero: clamp(32px, 9vw, 40px); /* 32 px en 360, 40 px en desktop */
+  --text-hero--line-height: 1.1;
   --text-h2: 28px;
   --text-h2--line-height: 34px;
   --text-h3: 18px;
@@ -68,7 +68,7 @@ Contraste verificado (WCAG): `fg` ≥ 13:1, `fg-muted` ≥ 6.2:1 y `accent` ≥ 
 
 | Rol           | Clase                                               | Uso                                  |
 | ------------- | --------------------------------------------------- | ------------------------------------ |
-| Hero          | 40/44 px, 500, tracking -0.02em                     | Solo el titular del hero             |
+| Hero          | clamp(32, 9vw, 40) / 1.1, 500, tracking -0.02em, `text-wrap: balance` | Solo el titular del hero             |
 | H2 de sección | 28/34, 500                                          | Una por sección                      |
 | H3 de tarjeta | 18/24, 500                                          | Títulos de tarjeta                   |
 | Cuerpo        | 15/24, 400                                          | Párrafos                             |

@@ -1,12 +1,36 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { ViewportScroller } from '@angular/common';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
+
+/**
+ * El router hace `scrollTo(top - offset)` y por eso ignora `scroll-margin-top`. El offset es la altura
+ * de la cabecera cuando es sticky (desde md) más 16 px de aire.
+ */
+function anchorOffset(): [number, number] {
+  const header = globalThis.document?.querySelector('app-site-header');
+  const sticky = header && getComputedStyle(header).position === 'sticky';
+  return [0, (sticky ? header.getBoundingClientRect().height : 0) + 16];
+}
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    // Las anclas (#proyectos…) y los filtros (?f=…#proyectos) desplazan a la sección.
+    provideRouter(
+      routes,
+      withInMemoryScrolling({
+        anchorScrolling: 'enabled',
+        scrollPositionRestoration: 'enabled',
+      }),
+    ),
+    provideAppInitializer(() => inject(ViewportScroller).setOffset(anchorOffset)),
     provideClientHydration(),
   ],
 };

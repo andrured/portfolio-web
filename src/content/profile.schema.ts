@@ -83,10 +83,32 @@ export const skillGroupSchema = z.strictObject({
   tags: z.array(text).min(1),
 });
 
+/** Hito de la línea de tiempo de «Sobre mí». Opcional: solo se muestra si el perfil la define. */
+const timelineDate = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'Usa YYYY o YYYY-MM');
+
+/** Primer mes del periodo (`YYYY` → `YYYY-01`) o último (`YYYY` → `YYYY-12`), para comparar. */
+const startOf = (d: string) => (d.length === 4 ? `${d}-01` : d);
+const endOf = (d: string) => (d.length === 4 ? `${d}-12` : d);
+
+export const timelineItemSchema = z
+  .strictObject({
+    date: timelineDate,
+    /** Fin del periodo (rangos). Debe ser igual o posterior a `date`. */
+    end: timelineDate.optional(),
+    kind: z.enum(['education', 'work', 'cert']),
+    label: bilingual(80),
+  })
+  .refine((item) => item.end === undefined || endOf(item.end) >= startOf(item.date), {
+    path: ['end'],
+    message: '`end` no puede ser anterior a `date`',
+  });
+
 export const profileSchema = z.strictObject({
   name: text,
   role: bilingual(80),
   pitch: bilingual(160),
+  /** Enfoque profesional, en una línea (panel de estado del hero). */
+  focus: bilingual(120),
   bio: z
     .strictObject({ es: paragraphs, en: paragraphs })
     .refine((bio) => bio.es.length === bio.en.length, 'ES y EN deben tener los mismos párrafos'),
@@ -117,6 +139,8 @@ export const profileSchema = z.strictObject({
     )
     .min(1),
   cv: z.strictObject({ es: cvPath, en: cvPath }),
+  /** Línea de tiempo opcional (hasta 8 hitos). No inventes fechas: añádela solo con datos reales. */
+  timeline: z.array(timelineItemSchema).min(1).max(8).optional(),
   skills: z
     .array(skillGroupSchema)
     .min(1)
@@ -143,4 +167,5 @@ export const profileSchema = z.strictObject({
 });
 
 export type Profile = z.infer<typeof profileSchema>;
+export type TimelineItem = z.infer<typeof timelineItemSchema>;
 export type SkillGroup = z.infer<typeof skillGroupSchema>;

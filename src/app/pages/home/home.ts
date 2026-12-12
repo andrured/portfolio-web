@@ -1,21 +1,28 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
+import { ContentService } from '../../core/content';
+import { injectLang } from '../../core/locale';
+import { HomeView } from '../../sections/home-view';
 
-/** Placeholder del scaffold: las secciones reales llegan en la fase de UI. */
+/** Home real: contenido validado en build; título y descripción salen del perfil, según el idioma. */
 @Component({
   selector: 'app-home',
-  template: `
-    <main class="mx-auto max-w-[1200px] px-4 py-12 md:px-6">
-      <p class="font-mono text-xs tracking-[0.06em] text-fg-subtle uppercase" i18n="@@home.meta">
-        Portafolio · en construcción
-      </p>
-      <h1 class="mt-2 text-[40px]/[44px] font-medium tracking-[-0.02em]" i18n="@@home.title">
-        Andrés Hernández
-      </h1>
-      <p class="mt-3 text-[15px]/6 text-fg-muted" i18n="@@home.role">
-        AppSec / DevSecOps · Red Team
-      </p>
-    </main>
-  `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [HomeView],
+  template: '<app-home-view [content]="site()" />',
 })
-export class Home {}
+export class Home {
+  protected readonly site = inject(ContentService).site;
+
+  constructor() {
+    const lang = injectLang();
+    const { profile } = this.site();
+    const title = `${profile.name} · ${profile.role[lang]}`;
+    const description = profile.pitch[lang];
+    inject(Title).setTitle(title);
+    const meta = inject(Meta);
+    meta.updateTag({ name: 'description', content: description });
+    meta.updateTag({ property: 'og:title', content: title });
+    meta.updateTag({ property: 'og:description', content: description });
+    meta.updateTag({ property: 'og:type', content: 'website' });
+  }
+}

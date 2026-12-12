@@ -13,6 +13,10 @@ pitch:
   es: 'Desarrollo software seguro y sé cómo se ataca: red team en Active Directory, desarrollo full stack y DevSecOps.'
   en: 'I build secure software and know how it gets attacked: Active Directory red teaming, full stack development and DevSecOps.'
 
+focus:
+  es: Seguridad de aplicaciones, DevSecOps y red team en Active Directory
+  en: Application security, DevSecOps and Active Directory red teaming
+
 bio:
   es:
     - 'Soy estudiante de último semestre de Ingeniería de Sistemas en la Universidad ECCI y tecnólogo en Desarrollo Informático. Me enfoco en seguridad de aplicaciones y DevSecOps: software que sea seguro desde el diseño, no parchado al final.'
@@ -58,6 +62,43 @@ languages:
     name: { es: Inglés, en: English }
     level: B1
     detail: { es: Conversacional, en: Conversational }
+
+# Línea de tiempo de «Sobre mí», en orden cronológico. `end` (opcional) marca un rango.
+timeline:
+  - date: '2022'
+    kind: education
+    label:
+      es: Inicio de Ingeniería de Sistemas, Universidad ECCI
+      en: Started B.Sc. in Systems Engineering, Universidad ECCI
+  - date: 2024-02
+    end: 2024-06
+    kind: work
+    label:
+      es: Desarrollador web, sitio de la emisora ECCI
+      en: Web Developer, ECCI radio website
+  - date: '2025'
+    end: '2026'
+    kind: work
+    label:
+      es: Aprendiz de Infraestructura TI, Entelgy Colombia
+      en: IT Infrastructure Apprentice, Entelgy Colombia
+  - date: 2025-10
+    kind: cert
+    label: { es: 'CRTA, CyberWarFare Labs', en: 'CRTA, CyberWarFare Labs' }
+  - date: 2026-03
+    kind: education
+    label:
+      es: Tecnólogo en Desarrollo Informático, ECCI
+      en: Technologist in Software Development, ECCI
+  - date: 2026-08
+    end: 2026-10
+    kind: work
+    label:
+      es: BillarPro en producción, Billares Mixtos El Globo
+      en: BillarPro in production, Billares Mixtos El Globo
+  - date: 2026-12
+    kind: cert
+    label: { es: 'AD-RTS, CyberWarFare Labs', en: 'AD-RTS, CyberWarFare Labs' }
 
 # Rutas relativas, sin "/" inicial. Los PDF van en public/cv/.
 cv:

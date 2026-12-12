@@ -32,3 +32,31 @@ describe('entrySchema.highlights', () => {
     expect(entrySchema.safeParse({ ...BASE, highlights }).success).toBe(false);
   });
 });
+
+describe('entrySchema.issuer', () => {
+  const CERT = {
+    ...BASE,
+    type: 'cert',
+    category: 'security',
+    preview: { image: 'certs/fixture-showcase-schema.png' },
+    links: { verify: 'https://example.com/verify' },
+  };
+
+  it('rejects a certification without issuer', () => {
+    const result = entrySchema.safeParse(CERT);
+    expect(result.success).toBe(false);
+    expect(JSON.stringify(result.error?.issues)).toContain('issuer');
+  });
+
+  it('accepts a certification with issuer', () => {
+    expect(entrySchema.safeParse({ ...CERT, issuer: 'CyberWarFare Labs' }).success).toBe(true);
+  });
+
+  it('accepts a non-certification without issuer', () => {
+    expect(entrySchema.safeParse(BASE).success).toBe(true);
+  });
+
+  it('rejects an issuer over 60 characters', () => {
+    expect(entrySchema.safeParse({ ...CERT, issuer: 'x'.repeat(61) }).success).toBe(false);
+  });
+});

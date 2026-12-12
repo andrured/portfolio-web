@@ -53,3 +53,6 @@ Thumbs.db
 # Originales de imágenes (pueden traer EXIF: GPS, dispositivo). Solo se publican las versiones
 # optimizadas que genera scripts/optimize-photo.mjs en public/img/.
 /media-src/
+
+# Contenido validado que genera scripts/validate-content.mjs (prestart/pretest/prebuild…).
+/src/content/generated/

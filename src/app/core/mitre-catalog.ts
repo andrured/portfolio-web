@@ -45,3 +45,56 @@ export const MITRE_CATALOG: Readonly<Record<string, string>> = {
 export function mitreName(id: string): string | undefined {
   return MITRE_CATALOG[id];
 }
+
+/** Tácticas de ATT&CK Enterprise, en el orden de la matriz. Los nombres son propios del framework (en inglés). */
+export const MITRE_TACTICS = [
+  { id: 'reconnaissance', name: 'Reconnaissance' },
+  { id: 'resource-development', name: 'Resource Development' },
+  { id: 'initial-access', name: 'Initial Access' },
+  { id: 'execution', name: 'Execution' },
+  { id: 'persistence', name: 'Persistence' },
+  { id: 'privilege-escalation', name: 'Privilege Escalation' },
+  { id: 'defense-evasion', name: 'Defense Evasion' },
+  { id: 'credential-access', name: 'Credential Access' },
+  { id: 'discovery', name: 'Discovery' },
+  { id: 'lateral-movement', name: 'Lateral Movement' },
+  { id: 'collection', name: 'Collection' },
+  { id: 'command-and-control', name: 'Command and Control' },
+  { id: 'exfiltration', name: 'Exfiltration' },
+  { id: 'impact', name: 'Impact' },
+] as const;
+
+export type MitreTacticId = (typeof MITRE_TACTICS)[number]['id'];
+
+/**
+ * Técnica (ID padre, sin sub-técnica) → tácticas a las que pertenece en ATT&CK Enterprise.
+ * Debe mantenerse en sincronía con `MITRE_CATALOG`: una técnica sin mapeo no cuenta en la franja de cobertura.
+ */
+const TACTICS_BY_TECHNIQUE: Readonly<Record<string, readonly MitreTacticId[]>> = {
+  T1003: ['credential-access'],
+  T1021: ['lateral-movement'],
+  T1046: ['discovery'],
+  T1059: ['execution'],
+  T1068: ['privilege-escalation'],
+  T1078: ['initial-access', 'persistence', 'privilege-escalation', 'defense-evasion'],
+  T1087: ['discovery'],
+  T1110: ['credential-access'],
+  T1133: ['initial-access', 'persistence'],
+  T1190: ['initial-access'],
+  T1203: ['execution'],
+  T1210: ['lateral-movement'],
+  T1482: ['discovery'],
+  T1484: ['privilege-escalation', 'defense-evasion'],
+  T1550: ['defense-evasion', 'lateral-movement'],
+  T1552: ['credential-access'],
+  T1557: ['credential-access', 'collection'],
+  T1558: ['credential-access'],
+  T1566: ['initial-access'],
+  T1595: ['reconnaissance'],
+  T1649: ['credential-access'],
+};
+
+/** Tácticas de una técnica o sub-técnica; vacío si no está mapeada. */
+export function mitreTactics(id: string): readonly MitreTacticId[] {
+  return TACTICS_BY_TECHNIQUE[id.split('.')[0]] ?? [];
+}
