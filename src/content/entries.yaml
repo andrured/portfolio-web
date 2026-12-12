@@ -1,0 +1,4 @@
+# Proyectos, write-ups, labs y certificaciones del portafolio.
+# Esquema: src/content/entries.schema.ts · Validación: npm run validate:entries
+# Altas y cambios: agente `entries` (skills add-entry y cert-entry).
+[]

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="es" target-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="home.pageTitle" datatype="html">
+        <source>Andrés Hernández · AppSec / DevSecOps · Red Team</source>
+        <target>Andrés Hernández · AppSec / DevSecOps · Red Team</target>
+      </trans-unit>
+      <trans-unit id="home.meta" datatype="html">
+        <source> Portafolio · en construcción </source>
+        <target> Portfolio · under construction </target>
+      </trans-unit>
+      <trans-unit id="home.title" datatype="html">
+        <source> Andrés Hernández </source>
+        <target> Andrés Hernández </target>
+      </trans-unit>
+      <trans-unit id="home.role" datatype="html">
+        <source> AppSec / DevSecOps · Red Team </source>
+        <target> AppSec / DevSecOps · Red Team </target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

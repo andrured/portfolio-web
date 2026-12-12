@@ -1,0 +1,40 @@
+/* Las fuentes IBM Plex (@fontsource, self-hosted) se cargan desde angular.json > styles. */
+@import 'tailwindcss';
+
+/* Tokens del skill design-system ("consola de operaciones"). */
+@theme {
+  --color-bg: #0b0d10;
+  --color-surface-1: #111419;
+  --color-surface-2: #171b22;
+  --color-surface-3: #1e232c;
+  --color-line: #262c36;
+  --color-line-strong: #3a4250;
+  --color-fg: #e7eaf0;
+  --color-fg-muted: #9aa3b2;
+  --color-fg-subtle: #7a8394;
+  --color-accent: #f5a524;
+  --color-accent-fg: #1a1204;
+  --color-dev: #5aa9ff;
+  --color-ok: #3dd68c;
+  --color-danger: #ff6b6b;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-bg font-sans text-[15px]/6 text-fg antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}

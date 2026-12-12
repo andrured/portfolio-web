@@ -16,17 +16,17 @@ Portafolio personal bilingüe (ES/EN) orientado a **AppSec / DevSecOps / Red Tea
 
 ## Stack (decisiones cerradas — no cambiarlas sin preguntarme)
 
-| Capa | Decisión |
-|---|---|
-| Framework | Angular última estable: standalone, signals, zoneless, control flow `@if/@for`, `inject()` |
-| Render | SSG: `@angular/ssr` con `outputMode: "static"`; todas las rutas prerenderizadas. Sin SSR en runtime |
-| i18n | `@angular/localize`, locales `es` (default) y `en` → `/es/` y `/en/`. Toggle en la navbar que conserva la ruta |
-| Estilos | Tailwind CSS v4 + tokens del skill `design-system`. Sin librerías de componentes |
-| Fuentes | IBM Plex Sans + IBM Plex Mono vía `@fontsource` (self-hosted, nada de Google Fonts) |
-| Datos | `src/content/entries.yaml` validado con Zod (`src/content/entries.schema.ts`) en `prebuild` |
-| Imágenes | `NgOptimizedImage`; previews AVIF/WebP + video `.webm` corto generados por `scripts/capture-preview.mjs` |
-| Hosting | AWS Amplify Hosting (estático, CDN, headers custom). Sin backend en este repo |
-| CI | GitHub Actions en cada PR: gitleaks, npm audit, Semgrep, `validate:entries`, build |
+| Capa      | Decisión                                                                                                                                                                               |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework | Angular última estable: standalone, signals, zoneless, control flow `@if/@for`, `inject()`                                                                                             |
+| Render    | SSG: `@angular/ssr` con `outputMode: "static"`; todas las rutas prerenderizadas. Sin SSR en runtime                                                                                    |
+| i18n      | `@angular/localize`, locales `es` (default) y `en` → `/es/` y `/en/`. Toggle en la navbar que conserva la ruta                                                                         |
+| Estilos   | Tailwind CSS v4 + tokens del skill `design-system`. Sin librerías de componentes                                                                                                       |
+| Fuentes   | IBM Plex Sans + IBM Plex Mono vía `@fontsource` (self-hosted, nada de Google Fonts)                                                                                                    |
+| Datos     | `src/content/entries.yaml` y `profile.yaml` validados con Zod (`entries.schema.ts`, `profile.schema.ts`) por `scripts/validate-content.mjs` en `prebuild` (`npm run validate:entries`) |
+| Imágenes  | `NgOptimizedImage`; previews AVIF/WebP + video `.webm` corto generados por `scripts/capture-preview.mjs`                                                                               |
+| Hosting   | AWS Amplify Hosting (estático, CDN, headers custom). Sin backend en este repo                                                                                                          |
+| CI        | GitHub Actions en cada PR: gitleaks, npm audit, Semgrep, `validate:entries`, build                                                                                                     |
 
 ## Estructura objetivo
 
@@ -36,9 +36,12 @@ src/app/
   ui/              # primitivos: button, badge, tag, stat, section-header, lang-toggle, entry-card
   sections/        # hero, stats, about, skills, certifications, projects (home = composición)
   pages/           # home, not-found
-src/content/       # entries.yaml, entries.schema.ts, profile.yaml (bio/skills bilingüe)
+src/content/       # entries.yaml + entries.schema.ts, profile.yaml + profile.schema.ts
+src/locale/        # messages.xlf (extraído) y messages.en.xlf (traducción)
 public/previews/   # <id>.avif, <id>.webp, <id>.webm
-scripts/           # validate-entries.mjs, capture-preview.mjs
+public/certs/      # <id>.png | .svg (badge o certificado)
+public/cv/         # CV en PDF, ES y EN
+scripts/           # validate-content.mjs, capture-preview.mjs
 ```
 
 ## Modelo de datos (`entries.yaml`)
@@ -50,6 +53,19 @@ Fuente de verdad del tipo: `entries.schema.ts`. Resumen:
 - `preview`: `{ image, video? }` · `links`: `{ demo?, repo?, docs?, verify? }` (al menos uno, todos `https://`)
 - `tags` (stack o herramientas) · `mitre` (IDs `T1234` o `T1234.001`, opcional)
 - Las métricas del home (labs, proyectos, certificaciones, técnicas ATT&CK únicas) **se calculan** desde aquí; nunca se escriben a mano.
+
+**Rutas de archivos (previews, certs, CV): relativas y SIN `/` inicial.** El sitio vive bajo `/es/` y `/en/`, cada idioma lleva su copia de `public/` y la ruta se resuelve contra el `<base href>`; una ruta con `/` inicial da 404.
+
+- Proyectos, write-ups y labs: `previews/<id>.avif | .webp` (`.png` solo como fallback temporal) y video `previews/<id>.webm`.
+- Certificaciones (`type: cert`): `certs/<id>.png | .svg | .webp | .avif`.
+- El nombre del archivo es el `id`, y el validador comprueba que exista en `public/`.
+
+## Perfil (`profile.yaml`)
+
+Fuente de verdad: `profile.schema.ts`. Contiene el nombre, y en `{ es, en }` el rol, el pitch, la bio (1 a 3 párrafos) y la disponibilidad. También la ubicación (con zona horaria IANA), el email, los links (`github` y `linkedin` obligatorios, todos `https://`), los idiomas (nivel MCER), el CV (`cv/<archivo>.pdf` en ES y EN) y los skills por grupo.
+
+- Los **tags de skills** usan exactamente el mismo texto que los `tags` de `entries.yaml`. Si un tag solo difiere en mayúsculas o espacios, el validador falla. Si un skill todavía no tiene ninguna entrada que lo evidencie, el validador solo avisa.
+- **Placeholders `TODO`**: cualquier texto con `TODO` se acepta como pendiente. Si queda alguno, el validador avisa en local y en CI, pero **falla en Amplify** (cuando existe `AWS_BRANCH`). Así no se despliega un perfil a medias.
 
 ## Reglas de código
 
@@ -80,13 +96,13 @@ Fuente de verdad del tipo: `entries.schema.ts`. Resumen:
 
 ## Orquestación (la sesión principal delega; los subagentes no se llaman entre sí)
 
-| Agente | Cuándo |
-|---|---|
-| `angular-ui` | Componentes, secciones, layout, i18n de UI |
-| `entries` | Altas/cambios en `entries.yaml`, previews, certificaciones (skills `add-entry`, `cert-entry`) |
-| `writeup-editor` | Convertir `../notes-private/inbox/*.md` en write-ups públicos en `../writeups` |
-| `security-reviewer` | Al cerrar cada fase y antes de cada merge a `main` (solo lectura) |
-| `qa-visual` | Después de cambios visibles: screenshots, consola, a11y, Lighthouse |
+| Agente              | Cuándo                                                                                        |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| `angular-ui`        | Componentes, secciones, layout, i18n de UI                                                    |
+| `entries`           | Altas/cambios en `entries.yaml`, previews, certificaciones (skills `add-entry`, `cert-entry`) |
+| `writeup-editor`    | Convertir `../notes-private/inbox/*.md` en write-ups públicos en `../writeups`                |
+| `security-reviewer` | Al cerrar cada fase y antes de cada merge a `main` (solo lectura)                             |
+| `qa-visual`         | Después de cambios visibles: screenshots, consola, a11y, Lighthouse                           |
 
 ## Comandos
 
