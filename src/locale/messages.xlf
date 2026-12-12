@@ -2,6 +2,34 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="es" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="notfound.title" datatype="html">
+        <source>Página no encontrada</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/not-found/not-found.ts</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notfound.body" datatype="html">
+        <source> La página que buscas no existe o cambió de lugar. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/not-found/not-found.ts</context>
+          <context context-type="linenumber">18,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notfound.home" datatype="html">
+        <source>Volver al inicio</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/not-found/not-found.ts</context>
+          <context context-type="linenumber">21,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="notfound.doctitle" datatype="html">
+        <source>Página no encontrada · 404</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/pages/not-found/not-found.ts</context>
+          <context context-type="linenumber">29</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="home.about.kind.education" datatype="html">
         <source>Formación</source>
         <context-group purpose="location">
@@ -202,28 +230,28 @@
         <source>(descargar PDF, español)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/hero.ts</context>
-          <context context-type="linenumber">78</context>
+          <context context-type="linenumber">83</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.hero.cv.en" datatype="html">
         <source>(descargar PDF, inglés)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/hero.ts</context>
-          <context context-type="linenumber">84</context>
+          <context context-type="linenumber">89</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.hero.copy.done" datatype="html">
         <source>Email copiado al portapapeles.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/hero.ts</context>
-          <context context-type="linenumber">119</context>
+          <context context-type="linenumber">124</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.hero.copy.fallback" datatype="html">
         <source>No se pudo copiar; abriendo tu cliente de correo.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/hero.ts</context>
-          <context context-type="linenumber">123</context>
+          <context context-type="linenumber">129</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.nav.about" datatype="html">
@@ -402,7 +430,14 @@
         <source>Último build</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/site-footer.ts</context>
-          <context context-type="linenumber">17,18</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="home.footer.security.hint" datatype="html">
+        <source> (política de divulgación de vulnerabilidades)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/sections/site-footer.ts</context>
+          <context context-type="linenumber">23,25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.nav.label" datatype="html">

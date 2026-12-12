@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
-import { provideClientHydration } from '@angular/platform-browser';
+import { provideClientHydration, withNoIncrementalHydration } from '@angular/platform-browser';
 
 /**
  * El router hace `scrollTo(top - offset)` y por eso ignora `scroll-margin-top`. El offset es la altura
@@ -31,6 +31,8 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     provideAppInitializer(() => inject(ViewportScroller).setOffset(anchorOffset)),
-    provideClientHydration(),
+    // Sin hidratación incremental (ni su event replay): así el HTML no lleva scripts inline y la CSP
+    // puede ser script-src 'self' sin hashes. No se usa @defer (hydrate …) en la app.
+    provideClientHydration(withNoIncrementalHydration()),
   ],
 };

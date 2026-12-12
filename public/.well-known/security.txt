@@ -1,0 +1,5 @@
+# Política de divulgación de vulnerabilidades / Vulnerability disclosure policy (RFC 9116)
+# Si encuentras una vulnerabilidad en este sitio, escríbeme. / If you find a vulnerability on this site, email me.
+Contact: mailto:andrured32@gmail.com
+Expires: 2027-12-11T00:00:00.000Z
+Preferred-Languages: es, en

@@ -20,7 +20,9 @@
     "check": "npm run validate:entries && npm run lint && npm run typecheck && npm test",
     "optimize:photo": "node scripts/optimize-photo.mjs",
     "capture:preview": "node scripts/capture-preview.mjs",
-    "render:cover": "node scripts/render-cover.mjs"
+    "render:cover": "node scripts/render-cover.mjs",
+    "serve:amplify": "node scripts/serve-amplify.mjs",
+    "check:dist": "node scripts/check-dist.mjs"
   },
   "private": true,
   "packageManager": "npm@11.13.0",

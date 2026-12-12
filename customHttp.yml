@@ -1,0 +1,31 @@
+# Headers de seguridad de AWS Amplify Hosting. Este archivo en la raíz del repo tiene prioridad sobre
+# los headers definidos en la consola.
+#   Formato:  https://docs.aws.amazon.com/amplify/hosting/userguide/custom-header-YAML-format.html
+#   Uso y ejemplo de headers de seguridad:
+#             https://docs.aws.amazon.com/amplify/hosting/userguide/setting-custom-headers.html
+#   Por qué no en amplify.yml:
+#             https://docs.aws.amazon.com/amplify/hosting/userguide/custom-headers.html
+#
+# CSP (https://angular.dev/best-practices/security#avoid-inline-scripts):
+# - security.autoCsp no se puede usar con SSR/SSG ("Cannot set both SSR and auto-CSP"), así que el HTML
+#   se construye SIN scripts inline: inlineCritical desactivado (angular.json) y sin hidratación
+#   incremental ni event replay (app.config.ts). Con eso basta script-src 'self', sin hashes ni nonces.
+# - style-src necesita 'unsafe-inline': Angular inserta los estilos de componentes en <style> en runtime
+#   y en hosting estático no hay nonce por respuesta.
+# - Trusted Types: políticas `angular` y `angular#bundler` (chunks lazy).
+# - frame-ancestors solo funciona como header (no en <meta>).
+# HSTS con preload: aplica de verdad cuando haya dominio propio; para entrar en la lista de preload
+# hay que registrarlo en https://hstspreload.org con el dominio apex.
+customHeaders:
+  - pattern: '**'
+    headers:
+      - key: 'Content-Security-Policy'
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types angular angular#bundler"
+      - key: 'Strict-Transport-Security'
+        value: 'max-age=63072000; includeSubDomains; preload'
+      - key: 'X-Content-Type-Options'
+        value: 'nosniff'
+      - key: 'Referrer-Policy'
+        value: 'strict-origin-when-cross-origin'
+      - key: 'Permissions-Policy'
+        value: 'accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), clipboard-write=(self)'
