@@ -96,7 +96,11 @@ async function fetchText(start) {
       if (!location) fail(`Redirección sin Location desde ${current.href}`);
       if (hop >= FETCH_LIMITS.redirects)
         fail(`Demasiadas redirecciones (> ${FETCH_LIMITS.redirects})`);
-      current = assertUrl(new URL(location, current).href);
+      await res.body?.cancel();
+      const next = assertUrl(new URL(location, current).href);
+      // localhost solo se acepta en la URL inicial (para probar un dev server), nunca tras un salto.
+      if (next.protocol !== 'https:') fail(`Redirección a un destino no https: ${next.href}`);
+      current = next;
       continue;
     }
     if (!res.ok) fail(`No pude leer ${current.href} (HTTP ${res.status})`);

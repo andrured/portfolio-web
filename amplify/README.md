@@ -16,6 +16,8 @@ Se evalúan de arriba hacia abajo ([orden de redirecciones](https://docs.aws.ama
 4. `/es/<*>` → `/es/404/index.html` con **404**.
 5. `/<*>` → `/es/404/index.html` con **404**: cualquier otra ruta.
 
+Una regla **404** solo actúa cuando la ruta pedida no existe ("404 redirects occur when a request points to an address that doesn't exist", [misma página](https://docs.aws.amazon.com/amplify/hosting/userguide/redirects.html#types-of-redirects)). Por eso `/<*>` no tapa `/es/main-*.js` ni ningún otro archivo real. En cambio, una regla **200** (rewrite) o **301/302** sí aplica aunque el archivo exista: no agregues una con comodín antes de las 404 sin revisar el orden.
+
 Los tipos `200`, `301`, `302`, `404` y `404-200` y el formato JSON están en:
 
 - [Redirects and rewrites example reference](https://docs.aws.amazon.com/amplify/hosting/userguide/redirect-rewrite-examples.html) (incluye el ejemplo de 404 personalizada).

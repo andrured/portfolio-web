@@ -95,8 +95,9 @@ createServer(async (req, res) => {
     await send(res, 200, file);
   } catch (err) {
     res.writeHead(500, { 'Content-Type': 'text/plain' });
-    res.end(String(err));
+    console.error(err);
+    res.end('500');
   }
-}).listen(Number(values.port), () => {
+}).listen(Number(values.port), '127.0.0.1', () => {
   console.log(`Amplify local: http://localhost:${values.port}/  (dist: ${DIST})`);
 });
