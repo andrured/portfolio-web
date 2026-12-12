@@ -28,7 +28,7 @@ function splitUrl(url: string): { base: string; hash: string } {
         @for (lang of links(); track lang.code) {
           <li>
             <a
-              class="inline-flex h-7 min-w-9 items-center justify-center rounded-sm px-2 font-mono text-meta tracking-[0.06em] motion-safe:transition-colors motion-safe:duration-150 motion-safe:ease-out"
+              class="inline-flex h-7 min-w-9 items-center justify-center rounded-sm px-2 font-mono text-meta tracking-[0.06em] motion-safe:transition-[color,background-color,border-color] motion-safe:duration-150 motion-safe:ease-out"
               [class]="
                 lang.active
                   ? 'bg-surface-3 text-fg'

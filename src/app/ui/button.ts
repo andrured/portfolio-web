@@ -3,12 +3,16 @@ import { Component, computed, input } from '@angular/core';
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 
 const BASE =
-  'inline-flex h-9 items-center justify-center gap-2 rounded-md px-4 text-secondary font-medium whitespace-nowrap cursor-pointer select-none motion-safe:transition-colors motion-safe:duration-150 motion-safe:ease-out disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:pointer-events-none';
+  'inline-flex h-9 items-center justify-center gap-2 rounded-md px-4 text-secondary font-medium whitespace-nowrap cursor-pointer select-none motion-safe:transition-[color,background-color,border-color] motion-safe:duration-150 motion-safe:ease-out disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:pointer-events-none';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-accent-fg hover:bg-accent/90',
-  secondary: 'border border-line-strong text-fg hover:bg-surface-2',
-  ghost: 'text-fg-muted hover:bg-surface-2 hover:text-fg',
+  // El anillo de foco no hereda currentColor: en primary (texto accent-fg) sería invisible sobre bg.
+  primary:
+    'bg-accent text-accent-fg hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg',
+  secondary:
+    'border border-line-strong text-fg hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
+  ghost:
+    'text-fg-muted hover:bg-surface-2 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
 };
 
 /** Clases de un botón; las comparte `ExternalLink` en su variante `button`. */

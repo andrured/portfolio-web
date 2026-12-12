@@ -87,6 +87,11 @@ export class EntryCard {
   /** Acción principal: demo > repo > docs > verify. */
   protected readonly primary = computed(() => this.actions()[0]);
 
+  /** Puntos clave: solo en tarjetas destacadas. */
+  protected readonly highlights = computed(() =>
+    this.isFeatured() ? (this.entry().highlights?.[this.lang] ?? []) : [],
+  );
+
   protected readonly visibleTags = computed(() => this.entry().tags.slice(0, MAX_TAGS));
   protected readonly extraTags = computed(() => Math.max(0, this.entry().tags.length - MAX_TAGS));
   protected readonly mitre = computed(() => this.entry().mitre ?? []);
@@ -96,15 +101,18 @@ export class EntryCard {
   );
   protected readonly articleClasses = computed(
     () =>
-      `group relative flex h-full flex-col gap-4 rounded-lg border border-line bg-surface-1 p-4 hover:border-line-strong focus-within:border-line-strong motion-safe:transition-colors motion-safe:duration-150 motion-safe:ease-out ${
-        this.isFeatured() ? 'md:flex-row md:gap-6' : ''
+      `group/card relative flex h-full flex-col gap-4 rounded-lg border border-line bg-surface-1 p-4 hover:border-line-strong focus-within:border-line-strong motion-safe:transition-[color,background-color,border-color] motion-safe:duration-150 motion-safe:ease-out ${
+        this.isFeatured() ? 'md:grid md:grid-cols-12 md:gap-6' : ''
       }`,
   );
   protected readonly mediaClasses = computed(
     () =>
       `relative aspect-16/10 w-full shrink-0 overflow-hidden rounded-md border border-line bg-surface-2 ${
-        this.isFeatured() ? 'md:w-1/2' : ''
+        this.isFeatured() ? 'md:col-span-5 md:aspect-auto md:min-h-48' : ''
       }`,
+  );
+  protected readonly contentClasses = computed(
+    () => `flex min-w-0 flex-1 flex-col gap-3 ${this.isFeatured() ? 'md:col-span-7' : ''}`,
   );
   protected readonly imageClasses = computed(
     () => `size-full ${this.isCert() ? 'object-contain p-6' : 'object-cover'}`,

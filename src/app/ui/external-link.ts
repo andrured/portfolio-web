@@ -5,7 +5,7 @@ export type ExternalLinkVariant = 'inline' | 'title' | 'button';
 
 const CLASSES: Record<ExternalLinkVariant, string> = {
   inline:
-    'inline-flex items-center gap-1 text-secondary text-fg-muted underline-offset-4 hover:text-fg hover:underline motion-safe:transition-colors motion-safe:duration-150 motion-safe:ease-out',
+    'inline-flex items-center gap-1 text-secondary text-fg-muted underline-offset-4 hover:text-fg hover:underline motion-safe:transition-[color,background-color,border-color] motion-safe:duration-150 motion-safe:ease-out',
   title: 'inline-flex items-baseline gap-1.5 underline-offset-4 hover:underline',
   button: buttonClasses('secondary'),
 };

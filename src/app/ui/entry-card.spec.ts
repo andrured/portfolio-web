@@ -19,6 +19,7 @@ const BASE: Entry = {
   },
   tags: ['a', 'b', 'c', 'd', 'e', 'f'],
   mitre: ['T1558.003'],
+  highlights: { es: ['Punto uno', 'Punto dos'], en: ['Point one', 'Point two'] },
 };
 
 function render(entry: Entry, locale = 'es'): HTMLElement {
@@ -65,5 +66,13 @@ describe('EntryCard', () => {
     const el = render({ ...BASE, featured: true });
     expect(el.querySelectorAll('app-mitre-chip')).toHaveLength(1);
     expect(el.className).toContain('md:col-span-2');
+  });
+
+  it('shows localized highlights only when featured', () => {
+    const featured = render({ ...BASE, featured: true }, 'en');
+    expect(featured.textContent).toContain('Point one');
+    expect(featured.textContent).toContain('Point two');
+    TestBed.resetTestingModule();
+    expect(render(BASE, 'en').textContent).not.toContain('Point one');
   });
 });

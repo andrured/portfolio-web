@@ -44,7 +44,19 @@ Aplica "Contenido sensible" de `CLAUDE.md`. Si es walkthrough de un lab de certi
   links: { demo: 'https://…', repo: 'https://…', docs: 'https://…' }
   tags: [máx 6, stack o herramientas reales]
   mitre: [solo técnicas demostradas]
+  highlights: # SOLO si featured: true (ver abajo)
+    es: ['…', '…', '…']
+    en: ['…', '…', '…']
 ```
+
+### Highlights (solo destacadas)
+
+Si me respondes que la entrada va `featured: true`, **propón** `highlights`: de 1 a 3 bullets por idioma, ≤ 120 caracteres cada uno, y el mismo número en `es` y en `en`. Solo se ven en la tarjeta destacada.
+
+- Cada bullet es un resultado o una decisión concreta sacada del README, del documento o de la demo: qué se construyó o se demostró, con qué y qué resultado tuvo. Un número real si existe.
+- No repitas el `summary` ni la lista de tags. Nada de adjetivos vacíos ("robusto", "moderno").
+- Si no hay evidencia suficiente para un bullet, no lo inventes: propón menos bullets o pregúntame.
+- Si la entrada no es destacada, omite el campo.
 
 ## 5. Preview
 

@@ -13,6 +13,18 @@ export const FIXTURE_ENTRIES: readonly Entry[] = [
       es: 'Proxy con validación de esquemas, rate limiting y registro de auditoría para APIs internas.',
       en: 'Proxy with schema validation, rate limiting and audit logging for internal APIs.',
     },
+    highlights: {
+      es: [
+        'Valida cada petición contra el esquema OpenAPI antes de llegar al servicio.',
+        'Rate limiting por cliente y por ruta con ventanas deslizantes en Redis.',
+        'Registro de auditoría inmutable con correlación de trazas.',
+      ],
+      en: [
+        'Validates every request against the OpenAPI schema before it reaches the service.',
+        'Per-client and per-route rate limiting with sliding windows in Redis.',
+        'Immutable audit log with trace correlation.',
+      ],
+    },
     preview: {
       image: 'previews/fixture-showcase-secure-api-gateway.avif',
     },

@@ -3,7 +3,7 @@
 
   <div [class]="mediaClasses()">
     <div
-      class="size-full motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-focus-within:scale-102 motion-safe:group-hover:scale-102"
+      class="absolute inset-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out motion-safe:group-focus-within/card:scale-102 motion-safe:group-hover/card:scale-102"
     >
       <ng-content select="[appEntryMedia]">
         <img
@@ -33,7 +33,7 @@
     }
   </div>
 
-  <div class="flex min-w-0 flex-1 flex-col gap-3">
+  <div [class]="contentClasses()">
     <p class="meta flex items-center gap-2">
       <span
         class="size-1.5 shrink-0 rounded-full"
@@ -55,6 +55,17 @@
     </h3>
 
     <p class="text-secondary text-fg-muted">{{ summary() }}</p>
+
+    @if (highlights().length) {
+      <ul class="flex flex-col gap-1.5 text-secondary text-fg-muted">
+        @for (point of highlights(); track point) {
+          <li class="flex gap-2">
+            <span class="mt-2 size-1 shrink-0 bg-line-strong" aria-hidden="true"></span>
+            <span>{{ point }}</span>
+          </li>
+        }
+      </ul>
+    }
 
     @if (visibleTags().length) {
       <ul
