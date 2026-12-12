@@ -9,8 +9,16 @@ export interface HomeMetrics {
   techniques: number;
 }
 
+/**
+ * Técnicas ATT&CK únicas de todas las entradas. Una técnica padre (`T1059`) no cuenta si alguna
+ * entrada ya evidencia una de sus subtécnicas (`T1059.001`): sería contar lo mismo dos veces.
+ */
 export function uniqueTechniques(entries: readonly Entry[]): string[] {
-  return [...new Set(entries.flatMap((entry) => entry.mitre ?? []))];
+  const all = new Set(entries.flatMap((entry) => entry.mitre ?? []));
+  const parentsWithSub = new Set(
+    [...all].filter((id) => id.includes('.')).map((id) => id.split('.')[0]),
+  );
+  return [...all].filter((id) => !parentsWithSub.has(id));
 }
 
 export function computeMetrics(entries: readonly Entry[]): HomeMetrics {
