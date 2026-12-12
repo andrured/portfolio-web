@@ -3,8 +3,8 @@
 | Qué                                             | Dónde                       | Cómo se aplica                                                          |
 | ----------------------------------------------- | --------------------------- | ----------------------------------------------------------------------- |
 | Build (Node 24, `STRICT_CONTENT=1`, artefactos) | `/amplify.yml`              | Amplify lo lee del repo en cada build                                   |
-| Headers de seguridad (CSP, HSTS, …)             | `/customHttp.yml`           | Amplify lo lee del repo en cada build                                   |
-| Redirecciones, rewrites y 404 por idioma        | `amplify/custom-rules.json` | Son "custom rules" de la app: se aplican una vez con la AWS CLI (abajo) |
+| Headers de seguridad y de caché                 | `/customHttp.yml`           | Amplify lo lee del repo en cada build                                   |
+| Redirecciones, rewrites y 404 por idioma        | `amplify/custom-rules.json` | Son "custom rules" de la app: se pegan una vez en la consola (abajo)    |
 
 ## Reglas (`custom-rules.json`)
 
@@ -25,15 +25,77 @@ Los tipos `200`, `301`, `302`, `404` y `404-200` y el formato JSON están en:
 
 Los `index.csr.html` que genera `outputMode: "static"` se borran en el build (`amplify.yml`), así que no se sirven. Una petición a ellos cae en la regla 404.
 
-## Aplicar las reglas
+## Crear la app en la consola (sin llaves de AWS en el equipo)
 
-Con la app ya creada en Amplify Hosting y la AWS CLI autenticada ([`update-app`](https://docs.aws.amazon.com/cli/latest/reference/amplify/update-app.html)):
+Todo se hace desde la consola web; no hace falta la AWS CLI ni access keys locales.
 
-```bash
-aws amplify update-app --app-id <APP_ID> --custom-rules file://amplify/custom-rules.json
+1. Entra a la consola de **Amplify Hosting** (la clásica): <https://console.aws.amazon.com/amplify/apps>. No es la de Gen 3 (`amplifygen3`): la app clásica tiene en el menú **Hosting → Rewrites and redirects** y **Custom headers**, y su build lee `amplify.yml`.
+2. **Create new app** → **GitHub** → autoriza la Amplify GitHub App **solo para `andrured/portfolio-web`** → rama **`main`**.
+3. En **Build settings**, Amplify detecta `amplify.yml` del repo: déjalo así (Node 24, `STRICT_CONTENT=1`, `baseDirectory: dist/portfolio-web/browser`). No agregues variables ni secretos: el build no necesita ninguno.
+4. **Save and deploy** y espera a que el build quede en verde.
+5. **Hosting → Rewrites and redirects → Manage redirects → Open text editor**, reemplaza todo el contenido por el JSON de abajo y guarda. Esto también elimina la regla SPA `/<*>` → `/index.html` que Amplify agrega por defecto, que aquí no sirve (cada ruta está prerenderizada).
+6. **Hosting → Custom headers**: no edites nada. `customHttp.yml` del repo tiene prioridad sobre la consola ("Custom headers set in the customHttp.yml file … override custom headers defined in the Custom headers section in the Amplify console", [Setting custom headers](https://docs.aws.amazon.com/amplify/hosting/userguide/setting-custom-headers.html)). Si la consola muestra headers distintos, se aplican los del archivo en el siguiente build.
+7. Si cambiaste reglas o headers después del primer build: **Redeploy this version** en la rama `main`.
+
+Pasos y nombres de pantalla: [Host a static website](https://docs.aws.amazon.com/hands-on/latest/host-static-website/host-static-website.html) (paso 3) y [Setting custom headers](https://docs.aws.amazon.com/amplify/hosting/userguide/setting-custom-headers.html).
+
+### JSON de rewrites y redirects
+
+Es el contenido de `amplify/custom-rules.json`, listo para pegar:
+
+```json
+[
+  {
+    "source": "/",
+    "target": "/es/",
+    "status": "301",
+    "condition": null
+  },
+  {
+    "source": "/.well-known/security.txt",
+    "target": "/es/.well-known/security.txt",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/en/<*>",
+    "target": "/en/404/index.html",
+    "status": "404",
+    "condition": null
+  },
+  {
+    "source": "/es/<*>",
+    "target": "/es/404/index.html",
+    "status": "404",
+    "condition": null
+  },
+  {
+    "source": "/<*>",
+    "target": "/es/404/index.html",
+    "status": "404",
+    "condition": null
+  }
+]
 ```
 
-También se pueden pegar en la consola: **Hosting → Rewrites and redirects → Manage → Open text editor**.
+## Verificar el despliegue
+
+Con la URL de la app (`https://main.<app-id>.amplifyapp.com`):
+
+```bash
+B=https://main.<app-id>.amplifyapp.com
+curl -sI $B/                      # 301, location: /es/
+curl -sI $B/es/                   # 200 + CSP, HSTS, nosniff, Referrer-Policy, Permissions-Policy; Cache-Control: no-cache
+curl -sI $B/es/no-existe          # 404 con la página de /es/404/ (text/html)
+curl -sI $B/en/no-existe          # 404 con la página de /en/404/
+curl -sI $B/.well-known/security.txt   # 200 text/plain
+curl -sI $B/es/index.csr.html     # 404 (se borra en el build)
+curl -sI $B/es/$(curl -s $B/es/ | grep -o 'main-[A-Z0-9]*\.js' | head -1)   # Cache-Control: public, max-age=31536000, immutable
+```
+
+- Si `/es/` responde **sin** `Content-Security-Policy`, Amplify no tomó `customHttp.yml`: confirma que el archivo está en la raíz del repo en la rama desplegada, revisa en **Hosting → Custom headers** qué muestra la consola y vuelve a desplegar.
+- Si un `Cache-Control` no coincide con lo esperado (por ejemplo en `/es/`), es la coincidencia de patrones de Amplify: ajusta el patrón en `customHttp.yml` (los de caché no se solapan entre sí).
+- En local, `npm run build && npm run serve:amplify` imita estos headers y reglas.
 
 ## Por qué Amplify Hosting y no el nuevo AWS Amplify (Gen 3)
 

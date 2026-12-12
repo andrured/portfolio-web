@@ -9,8 +9,9 @@ import { Button } from '../../ui/button';
   imports: [RouterLink, Button],
   template: `
     <main
-      id="main"
-      class="mx-auto flex min-h-dvh max-w-page flex-col justify-center gap-4 px-4 py-12 md:px-6"
+      id="contenido"
+      tabindex="-1"
+      class="mx-auto focus:outline-none flex min-h-dvh max-w-page flex-col justify-center gap-4 px-4 py-12 md:px-6"
     >
       <p class="meta text-accent">404</p>
       <h1 class="text-hero font-semibold text-fg" i18n="@@notfound.title">Página no encontrada</h1>

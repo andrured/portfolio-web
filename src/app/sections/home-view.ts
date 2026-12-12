@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import type { Entry } from '../../content/entries.schema';
 import type { SiteContent } from '../../content/site-content';
-import { computeMetrics, latestLab } from '../core/home-data';
+import { computeMetrics, hasProjectGrid, latestLab } from '../core/home-data';
 import { About } from './about';
 import { Certifications } from './certifications';
 import { Contact } from './contact';
@@ -45,7 +45,8 @@ const NAV_LABELS: Readonly<Record<SectionId, string>> = {
     <app-site-header [name]="content().profile.name" [items]="nav()" />
     <main
       id="contenido"
-      class="mx-auto flex max-w-page flex-col gap-12 px-4 py-12 md:gap-18 md:px-6 md:py-18"
+      tabindex="-1"
+      class="mx-auto flex max-w-page scroll-mt-24 flex-col gap-12 focus:outline-none px-4 py-12 md:gap-18 md:px-6 md:py-18"
     >
       <app-hero
         [profile]="content().profile"
@@ -95,9 +96,7 @@ export class HomeView {
   );
   protected readonly lastLab = computed(() => latestLab(this.entries()));
   /** Sin entradas que mostrar (ni siquiera con tag), la sección de proyectos no existe. */
-  protected readonly hasProjects = computed(() =>
-    this.entries().some((entry) => entry.type !== 'cert'),
-  );
+  protected readonly hasProjects = computed(() => hasProjectGrid(this.entries()));
 
   /** Secciones presentes, en orden; numera sin saltos (`01 … 05`). */
   private readonly present = computed<SectionId[]>(() => [

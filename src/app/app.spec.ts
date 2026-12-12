@@ -100,4 +100,14 @@ describe('HomeView sections depend on the data', () => {
     expect(el.querySelector('#attack-title')).not.toBeNull();
     expect(el.querySelectorAll('#skills a[href*="tag="]').length).toBe(1);
   });
+
+  it('renders skill chips as plain text when there is no project grid', async () => {
+    const tag = content.profile.skills[0].tags[0];
+    const el = await render([
+      entry({ id: 'c-one', type: 'cert', tags: [tag], preview: { image: 'certs/c-one.png' } }),
+    ]);
+    expect(el.querySelector('#proyectos')).toBeNull();
+    expect(el.querySelectorAll('#skills a').length).toBe(0);
+    expect(el.querySelector('#skills')?.textContent).toContain(tag);
+  });
 });

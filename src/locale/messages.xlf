@@ -2,32 +2,39 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="es" datatype="plaintext" original="ng2.template">
     <body>
+      <trans-unit id="app.skip" datatype="html">
+        <source>Saltar al contenido</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.ts</context>
+          <context context-type="linenumber">18,20</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="notfound.title" datatype="html">
         <source>Página no encontrada</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/not-found/not-found.ts</context>
-          <context context-type="linenumber">16,17</context>
+          <context context-type="linenumber">17,18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notfound.body" datatype="html">
         <source> La página que buscas no existe o cambió de lugar. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/not-found/not-found.ts</context>
-          <context context-type="linenumber">18,20</context>
+          <context context-type="linenumber">19,21</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notfound.home" datatype="html">
         <source>Volver al inicio</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/not-found/not-found.ts</context>
-          <context context-type="linenumber">21,23</context>
+          <context context-type="linenumber">22,24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notfound.doctitle" datatype="html">
         <source>Página no encontrada · 404</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/pages/not-found/not-found.ts</context>
-          <context context-type="linenumber">29</context>
+          <context context-type="linenumber">30</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.about.kind.education" datatype="html">
@@ -76,21 +83,21 @@
         <source>Certificaciones</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/certifications.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.certs.heading" datatype="html">
         <source>Certificaciones</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/certifications.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">44</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.certs.lead" datatype="html">
         <source>Credenciales verificables y qué demostré en cada una.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/certifications.ts</context>
-          <context context-type="linenumber">43</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.contact.email" datatype="html">
@@ -381,7 +388,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/projects.ts</context>
-          <context context-type="linenumber">138,140</context>
+          <context context-type="linenumber">140,142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.projects.results" datatype="html">
@@ -395,35 +402,35 @@
         <source>Ver todo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/projects.ts</context>
-          <context context-type="linenumber">149,152</context>
+          <context context-type="linenumber">151,154</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.projects.label" datatype="html">
         <source>Proyectos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/projects.ts</context>
-          <context context-type="linenumber">169</context>
+          <context context-type="linenumber">171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.projects.heading" datatype="html">
         <source>Proyectos y documentación</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/projects.ts</context>
-          <context context-type="linenumber">170</context>
+          <context context-type="linenumber">172</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.projects.lead" datatype="html">
         <source>Demos, repositorios y write-ups. Cada enlace abre en otra pestaña.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/projects.ts</context>
-          <context context-type="linenumber">171</context>
+          <context context-type="linenumber">173</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.projects.empty.tag" datatype="html">
         <source>Sin resultados para «<x id="tag" equiv-text="tag"/>» en <x id="filter" equiv-text="label"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/projects.ts</context>
-          <context context-type="linenumber">200</context>
+          <context context-type="linenumber">202</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.footer.build" datatype="html">
@@ -451,56 +458,56 @@
         <source>{VAR_PLURAL, plural, =1 {(1 entrada)} other {(<x id="INTERPOLATION"/> entradas)}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/skills.ts</context>
-          <context context-type="linenumber">62,64</context>
+          <context context-type="linenumber">71,73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.attack.title" datatype="html">
         <source> Cobertura ATT&amp;CK </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/skills.ts</context>
-          <context context-type="linenumber">86,87</context>
+          <context context-type="linenumber">92,93</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.attack.techniques" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 técnica} other {<x id="INTERPOLATION"/> técnicas}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/skills.ts</context>
-          <context context-type="linenumber">89,91</context>
+          <context context-type="linenumber">95,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.attack.tactics" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {1 táctica} other {<x id="INTERPOLATION"/> tácticas}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/skills.ts</context>
-          <context context-type="linenumber">94,96</context>
+          <context context-type="linenumber">100,102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.attack.cell" datatype="html">
         <source>{VAR_PLURAL, plural, =0 {sin técnicas} =1 {1 técnica} other {<x id="INTERPOLATION"/> técnicas}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/skills.ts</context>
-          <context context-type="linenumber">110,113</context>
+          <context context-type="linenumber">116,119</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.skills.label" datatype="html">
         <source>Skills</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/skills.ts</context>
-          <context context-type="linenumber">131</context>
+          <context context-type="linenumber">137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.skills.heading" datatype="html">
         <source>Skills y evidencia</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/skills.ts</context>
-          <context context-type="linenumber">132</context>
+          <context context-type="linenumber">138</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.skills.lead" datatype="html">
         <source>Cada skill muestra cuántas entradas lo evidencian y enlaza a ellas.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sections/skills.ts</context>
-          <context context-type="linenumber">133</context>
+          <context context-type="linenumber">139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="home.stats.label" datatype="html">

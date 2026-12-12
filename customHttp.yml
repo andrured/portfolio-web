@@ -16,6 +16,15 @@
 # - frame-ancestors solo funciona como header (no en <meta>).
 # HSTS con preload: aplica de verdad cuando haya dominio propio; para entrar en la lista de preload
 # hay que registrarlo en https://hstspreload.org con el dominio apex.
+#
+# Cache-Control (https://docs.aws.amazon.com/amplify/hosting/userguide/setting-custom-headers.html#example-cache-headers):
+# - Amplify solo aplica un Cache-Control propio a respuestas 200, así que las 404 no se cachean.
+# - JS, CSS y fuentes llevan hash en el nombre (build de Angular): se cachean un año, immutable.
+# - Los HTML no llevan hash: no-cache, para que cada visita revalide y tome el último deploy.
+# - El resto (imágenes de certs/previews, CV, favicon, security.txt) no lleva hash: queda con el
+#   Cache-Control por defecto de Amplify.
+# Los patrones de caché no se solapan entre sí. Tras el primer deploy, verifícalo con curl -sI
+# (ver amplify/README.md).
 customHeaders:
   - pattern: '**'
     headers:
@@ -29,3 +38,35 @@ customHeaders:
         value: 'strict-origin-when-cross-origin'
       - key: 'Permissions-Policy'
         value: 'accelerometer=(), autoplay=(self), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), clipboard-write=(self)'
+  - pattern: '**/*.js'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=31536000, immutable'
+  - pattern: '**/*.css'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=31536000, immutable'
+  - pattern: '**/media/*'
+    headers:
+      - key: 'Cache-Control'
+        value: 'public, max-age=31536000, immutable'
+  - pattern: '**/*.html'
+    headers:
+      - key: 'Cache-Control'
+        value: 'no-cache'
+  - pattern: '/es/'
+    headers:
+      - key: 'Cache-Control'
+        value: 'no-cache'
+  - pattern: '/en/'
+    headers:
+      - key: 'Cache-Control'
+        value: 'no-cache'
+  - pattern: '/es/404/'
+    headers:
+      - key: 'Cache-Control'
+        value: 'no-cache'
+  - pattern: '/en/404/'
+    headers:
+      - key: 'Cache-Control'
+        value: 'no-cache'

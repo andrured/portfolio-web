@@ -137,3 +137,22 @@ export function filterCounts(
   }
   return result;
 }
+
+/** El grid de proyectos solo existe si hay alguna entrada que no sea certificación. */
+export function hasProjectGrid(entries: readonly Entry[]): boolean {
+  return entries.some((entry) => entry.type !== 'cert');
+}
+
+/**
+ * Tags que llevan a resultados reales en el grid: sin grid no hay ninguno; con grid, los que
+ * `filterEntries` devuelve con ese tag (el filtro por tag incluye certificaciones). Un chip de skill
+ * solo es un enlace si su tag está aquí.
+ */
+export function linkableTags(entries: readonly Entry[]): Set<string> {
+  if (!hasProjectGrid(entries)) return new Set();
+  return new Set(
+    [...knownTags(entries)].filter(
+      (tag) => filterEntries(entries, { filter: 'all', tag }).length > 0,
+    ),
+  );
+}

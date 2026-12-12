@@ -1,8 +1,9 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Entry } from '../../content/entries.schema';
 import type { Profile } from '../../content/profile.schema';
-import { tacticCoverage, tagEvidence, uniqueTechniques } from '../core/home-data';
+import { linkableTags, tacticCoverage, tagEvidence, uniqueTechniques } from '../core/home-data';
 import { injectLang, isPlaceholder } from '../core/locale';
 import { Reveal } from '../ui/reveal';
 import { SectionHeader } from '../ui/section-header';
@@ -19,7 +20,7 @@ function heat(count: number): string {
 /** Skills por grupo con su evidencia (entradas que usan cada tag) y franja de cobertura ATT&CK. */
 @Component({
   selector: 'app-skills',
-  imports: [RouterLink, SectionHeader, Tag, Reveal],
+  imports: [NgTemplateOutlet, RouterLink, SectionHeader, Tag, Reveal],
   template: `
     <section id="skills" class="scroll-mt-24" aria-labelledby="skills-title">
       <app-section-header
@@ -44,7 +45,7 @@ function heat(count: number): string {
             <ul class="mt-4 flex flex-wrap gap-2">
               @for (skill of group.skills; track skill.tag) {
                 <li>
-                  @if (skill.count > 0) {
+                  @if (skill.linked) {
                     <a
                       class="group block rounded-sm"
                       routerLink="."
@@ -55,19 +56,24 @@ function heat(count: number): string {
                       <app-tag
                         class="gap-1.5 motion-safe:transition-[color,border-color] motion-safe:duration-150 group-hover:border-line-strong group-hover:text-fg"
                       >
-                        <span>{{ skill.tag }}</span>
-                        <span class="tabular-nums text-fg" aria-hidden="true">{{
-                          skill.count
-                        }}</span>
-                        <span class="sr-only" i18n="@@home.skills.evidence">{skill.count, plural,
-                          =1 {(1 entrada)}
-                          other {({{ skill.count }} entradas)}
-                        }</span>
+                        <ng-container *ngTemplateOutlet="chip; context: { $implicit: skill }" />
                       </app-tag>
                     </a>
                   } @else {
-                    <app-tag>{{ skill.tag }}</app-tag>
+                    <app-tag class="gap-1.5">
+                      <ng-container *ngTemplateOutlet="chip; context: { $implicit: skill }" />
+                    </app-tag>
                   }
+                  <ng-template #chip let-skill>
+                    <span>{{ skill.tag }}</span>
+                    @if (skill.count > 0) {
+                      <span class="tabular-nums text-fg" aria-hidden="true">{{ skill.count }}</span>
+                      <span class="sr-only" i18n="@@home.skills.evidence">{skill.count, plural,
+                        =1 {(1 entrada)}
+                        other {({{ skill.count }} entradas)}
+                      }</span>
+                    }
+                  </ng-template>
                 </li>
               }
             </ul>
@@ -133,6 +139,7 @@ export class Skills {
   protected readonly lead = $localize`:@@home.skills.lead:Cada skill muestra cuántas entradas lo evidencian y enlaza a ellas.`;
 
   private readonly evidence = computed(() => tagEvidence(this.entries()));
+  private readonly linkable = computed(() => linkableTags(this.entries()));
 
   protected readonly groups = computed(() =>
     this.profile().skills.map((group) => ({
@@ -140,7 +147,11 @@ export class Skills {
       label: group.label[this.lang],
       skills: group.tags
         .filter((tag) => !isPlaceholder(tag))
-        .map((tag) => ({ tag, count: this.evidence().get(tag) ?? 0 })),
+        .map((tag) => ({
+          tag,
+          count: this.evidence().get(tag) ?? 0,
+          linked: this.linkable().has(tag),
+        })),
     })),
   );
 
