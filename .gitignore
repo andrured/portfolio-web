@@ -49,3 +49,7 @@ Thumbs.db
 # Artefactos locales de QA y del MCP de Playwright
 .qa/
 .playwright-mcp/
+
+# Originales de imágenes (pueden traer EXIF: GPS, dispositivo). Solo se publican las versiones
+# optimizadas que genera scripts/optimize-photo.mjs en public/img/.
+/media-src/

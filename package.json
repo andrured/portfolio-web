@@ -12,7 +12,8 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.spec.json --noEmit",
     "validate:entries": "node scripts/validate-content.mjs",
     "extract-i18n": "ng extract-i18n",
-    "check": "npm run lint && npm run typecheck && npm test && npm run validate:entries"
+    "check": "npm run lint && npm run typecheck && npm test && npm run validate:entries",
+    "optimize:photo": "node scripts/optimize-photo.mjs"
   },
   "private": true,
   "packageManager": "npm@11.13.0",
@@ -43,6 +44,7 @@
     "jsdom": "^31.0.0",
     "postcss": "^8.5.3",
     "prettier": "^3.8.1",
+    "sharp": "0.35.6",
     "tailwindcss": "^4.1.12",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.75.0",

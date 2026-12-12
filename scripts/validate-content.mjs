@@ -8,11 +8,16 @@
 //   - con STRICT_CONTENT=1, para cualquier otro entorno que despliegue o para el workflow de main.
 //
 // Node >= 22.18 importa los esquemas .ts directamente (type stripping).
-import { readFile, access } from 'node:fs/promises';
+import { readFile, readdir, access } from 'node:fs/promises';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { entriesSchema } from '../src/content/entries.schema.ts';
-import { profileSchema, TODO_PATTERN, TODO_PLACEHOLDER } from '../src/content/profile.schema.ts';
+import {
+  photoVariants,
+  profileSchema,
+  TODO_PATTERN,
+  TODO_PLACEHOLDER,
+} from '../src/content/profile.schema.ts';
 
 const root = new URL('../', import.meta.url);
 const strictReason = process.env.AWS_BRANCH
@@ -70,6 +75,23 @@ for (const entry of entries.data ?? []) {
 for (const [lang, file] of Object.entries(profile.data?.cv ?? {})) {
   if (!isPlaceholder(file) && !(await exists(file)))
     errors.push(`profile.yaml › cv.${lang}: falta public/${file}`);
+}
+if (profile.data) {
+  // Solo se publican las variantes optimizadas (sin EXIF). El original vive en media-src/
+  // (gitignored) y no se exige aquí: en CI y en Amplify no existe.
+  const { name } = profile.data.photo;
+  for (const file of photoVariants(name)) {
+    if (!(await exists(file)))
+      errors.push(`profile.yaml › photo: falta public/${file} (corre npm run optimize:photo)`);
+  }
+  // Ningún original (jpg/png, posible EXIF) puede quedar en public/img/.
+  const imgDir = new URL('public/img/', root);
+  const published = await readdir(imgDir).catch(() => []);
+  for (const file of published.filter((f) => /\.(jpe?g|png)$/i.test(f))) {
+    errors.push(
+      `public/img/${file}: no publiques originales (pueden traer EXIF); muévelo a media-src/`,
+    );
+  }
 }
 
 // 2. Vocabulario de tags: un solo texto por tag en entries, y skills escritos igual.
