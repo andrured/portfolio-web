@@ -1,4 +1,55 @@
 # Proyectos, write-ups, labs y certificaciones del portafolio.
 # Esquema: src/content/entries.schema.ts · Validación: npm run validate:entries
 # Altas y cambios: agente `entries` (skills add-entry y cert-entry).
-[]
+- id: ad-rts
+  type: cert
+  category: security
+  featured: true
+  date: '2026-12'
+  issuer: CyberWarFare Labs
+  title:
+    es: Certified AD Red Team Specialist (AD-RTS)
+    en: Certified AD Red Team Specialist (AD-RTS)
+  summary:
+    es: Evalúa red teaming contra Active Directory, de la enumeración al compromiso del dominio, en un laboratorio práctico.
+    en: Assesses red teaming against Active Directory, from enumeration to domain compromise, in a hands-on lab.
+  preview:
+    image: certs/ad-rts.webp
+  links:
+    verify: https://labs.cyberwarfare.live/credential/achievement/6b1b8a822addb03ed56eba37
+    docs: https://github.com/andrured/writeups/tree/main/certs/ad-rts
+  tags: [Active Directory, Kerberos, MITRE ATT&CK]
+- id: crta
+  type: cert
+  category: security
+  featured: true
+  date: '2025-10'
+  issuer: CyberWarFare Labs
+  title:
+    es: Certified Red Team Analyst (CRTA)
+    en: Certified Red Team Analyst (CRTA)
+  summary:
+    es: 'Examen práctico introductorio de red team: rutas de ataque en un entorno Active Directory, de acceso inicial a dominio.'
+    en: 'Introductory hands-on red team exam: attack paths through an Active Directory environment, from initial access to domain.'
+  preview:
+    image: certs/crta.webp
+  links:
+    verify: https://labs.cyberwarfare.live/credential/achievement/68f435742e1ff651b77a6362
+  tags: [Active Directory, MITRE ATT&CK]
+- id: programacion-python-ecci
+  type: cert
+  category: dev
+  featured: false
+  date: '2026-03'
+  issuer: Universidad ECCI
+  title:
+    es: Programación en Python
+    en: Python Programming
+  summary:
+    es: Seminario de profundización en Python, opción de grado del Tecnólogo en Desarrollo Informático de la Universidad ECCI.
+    en: In-depth Python seminar, taken as the degree option of the Software Development Technologist program at Universidad ECCI.
+  preview:
+    image: certs/programacion-python-ecci.webp
+  links:
+    verify: https://wallet.xertify.co/certificates/0838BEACA002
+  tags: [Python]

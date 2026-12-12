@@ -109,16 +109,18 @@ const EMPTY_MESSAGES: Readonly<Record<ProjectFilter, string>> = {
           role="list"
         >
           @for (entry of visible(); track entry.id) {
-            <app-entry-card role="listitem" [entry]="entry">
-              @if (mediaPlaceholder()) {
+            @if (mediaPlaceholder()) {
+              <app-entry-card role="listitem" [entry]="entry">
                 <div
                   appEntryMedia
                   class="grid size-full place-items-center bg-surface-2 bg-[repeating-linear-gradient(0deg,var(--color-line)_0_1px,transparent_1px_24px),repeating-linear-gradient(90deg,var(--color-line)_0_1px,transparent_1px_24px)]"
                 >
                   <span class="meta">{{ entry.type }}</span>
                 </div>
-              }
-            </app-entry-card>
+              </app-entry-card>
+            } @else {
+              <app-entry-card role="listitem" [entry]="entry" />
+            }
           }
         </div>
       } @else {
