@@ -20,11 +20,13 @@ import { SectionHeader } from '../ui/section-header';
       <ul class="mt-8 grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
         @for (cert of sorted(); track cert.id; let i = $index) {
           <li appReveal [revealStep]="i">
-            <app-cert-card [entry]="cert">
-              @if (mediaPlaceholder()) {
+            @if (mediaPlaceholder()) {
+              <app-cert-card [entry]="cert">
                 <div appCertMedia class="size-full bg-surface-3"></div>
-              }
-            </app-cert-card>
+              </app-cert-card>
+            } @else {
+              <app-cert-card [entry]="cert" />
+            }
           </li>
         }
       </ul>

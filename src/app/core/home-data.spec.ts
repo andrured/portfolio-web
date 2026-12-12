@@ -9,6 +9,7 @@ import {
   parseProjectQuery,
   tacticCoverage,
   tagEvidence,
+  uniqueTechniques,
 } from './home-data';
 
 function entry(partial: Partial<Entry> & Pick<Entry, 'id' | 'type'>): Entry {
@@ -57,6 +58,28 @@ describe('computeMetrics', () => {
 
   it('is all zeros without entries', () => {
     expect(computeMetrics([])).toEqual({ certs: 0, labs: 0, projects: 0, techniques: 0 });
+  });
+
+  it('does not count a parent technique when a sub-technique is present in any entry', () => {
+    const entries = [
+      entry({ id: 'a', type: 'lab', mitre: ['T1059', 'T1059.001', 'T1046'] }),
+      entry({ id: 'b', type: 'cert', mitre: ['T1021'] }),
+      entry({ id: 'c', type: 'writeup', mitre: ['T1021.002', 'T1021.006'] }),
+    ];
+    expect(uniqueTechniques(entries).sort()).toEqual([
+      'T1021.002',
+      'T1021.006',
+      'T1046',
+      'T1059.001',
+    ]);
+    expect(computeMetrics(entries).techniques).toBe(4);
+  });
+
+  it('keeps a parent technique when no sub-technique of it is present', () => {
+    expect(uniqueTechniques([entry({ id: 'a', type: 'lab', mitre: ['T1190', 'T1078'] })])).toEqual([
+      'T1190',
+      'T1078',
+    ]);
   });
 });
 
