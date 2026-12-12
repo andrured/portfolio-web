@@ -41,6 +41,8 @@ export const entrySchema = z
     date: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'La fecha debe ser YYYY-MM'),
     title: bilingual(),
     summary: bilingual(140),
+    /** Emisor de la certificación. Obligatorio si `type` es `cert`. */
+    issuer: text.max(60, 'Máximo 60 caracteres').optional(),
     // Hasta 3 puntos clave por idioma; solo los muestran las tarjetas destacadas.
     highlights: z
       .strictObject({
@@ -75,6 +77,13 @@ export const entrySchema = z
     mitre: z.array(mitreIdSchema).optional(),
   })
   .superRefine((entry, ctx) => {
+    if (entry.type === 'cert' && !entry.issuer) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['issuer'],
+        message: 'Las certificaciones (type "cert") requieren `issuer` (p. ej. CyberWarFare Labs)',
+      });
+    }
     const [dir, exts] = entry.type === 'cert' ? CERT_IMAGE : PREVIEW_IMAGE;
     const expected = new RegExp(`^${dir}/${entry.id}\\.(${exts.join('|')})$`);
     if (!expected.test(entry.preview.image)) {

@@ -3,39 +3,56 @@
 # Cualquier texto con TODO es un pendiente: avisa en local/CI y FALLA el build en modo estricto
 # (Amplify o STRICT_CONTENT=1). En campos con formato, el placeholder es "TODO" o "TODO: <nota>".
 
-name: Andrés Hernández
+name: Andrés Felipe Hernández Adams
 
 role:
   es: AppSec / DevSecOps · Red Team
   en: AppSec / DevSecOps · Red Team
 
 pitch:
-  es: 'TODO: pitch de una línea'
-  en: 'TODO: one-line pitch'
+  es: 'Desarrollo software seguro y sé cómo se ataca: red team en Active Directory, desarrollo full stack y DevSecOps.'
+  en: 'I build secure software and know how it gets attacked: Active Directory red teaming, full stack development and DevSecOps.'
+
+focus:
+  es: Seguridad de aplicaciones, DevSecOps y red team en Active Directory
+  en: Application security, DevSecOps and Active Directory red teaming
 
 bio:
   es:
-    - 'TODO: párrafo 1 de la bio'
+    - 'Soy estudiante de último semestre de Ingeniería de Sistemas en la Universidad ECCI y tecnólogo en Desarrollo Informático. Me enfoco en seguridad de aplicaciones y DevSecOps: software que sea seguro desde el diseño, no parchado al final.'
+    - 'Vengo del red team. Tengo las certificaciones CRTA y AD-RTS de CyberWarFare Labs, donde practiqué ataques reales a Active Directory. Entender cómo se compromete un dominio me ayuda a diseñar controles, revisar código y documentar cómo detectar y mitigar cada técnica.'
+    - 'También construyo: llevé a producción BillarPro, un sistema de gestión que opera en un negocio real, y como aprendiz de infraestructura TI en Entelgy endurecí equipos corporativos y apoyé una auditoría ISO 27001. Busco roles de AppSec o DevSecOps en Colombia o remotos en LATAM.'
   en:
-    - 'TODO: bio paragraph 1'
+    - "I'm a final-year Systems Engineering student at Universidad ECCI and a Software Development Technologist. I focus on application security and DevSecOps: software that is secure by design, not patched at the end."
+    - 'I come from red teaming. I hold the CRTA and AD-RTS certifications from CyberWarFare Labs, where I practiced real Active Directory attacks. Understanding how a domain gets compromised helps me design controls, review code and document how to detect and mitigate each technique.'
+    - "I also build: I took BillarPro, a management system now running at a real business, to production, and as an IT infrastructure apprentice at Entelgy I hardened corporate endpoints and supported an ISO 27001 audit. I'm looking for AppSec or DevSecOps roles in Colombia or remote across LATAM."
 
 location:
   label:
-    es: Colombia
-    en: Colombia
+    es: Bogotá, Colombia
+    en: Bogotá, Colombia
   timezone: America/Bogota
 
 availability:
   status: available
   label:
-    es: Disponible · Colombia y remoto LATAM
-    en: Available · Colombia and remote LATAM
+    es: Disponible · Bogotá y remoto LATAM
+    en: Available · Bogotá and remote (LATAM)
 
-email: 'TODO: email público de contacto'
+email: andrured32@gmail.com
 
 links:
   github: https://github.com/andrured
-  linkedin: 'TODO: URL de LinkedIn'
+  linkedin: https://www.linkedin.com/in/andr%C3%A9s-adams-9511732b6/
+
+# Foto del hero. El original va en media-src/<name>.jpg (gitignored: puede traer EXIF) y NUNCA se
+# publica. `npm run optimize:photo` genera en public/img/ las variantes <name>-<ancho>.avif|webp
+# (anchos en PHOTO_WIDTHS de profile.schema.ts), sin metadatos. El validador exige esas 4.
+photo:
+  name: andres
+  alt:
+    es: Retrato de Andrés Felipe Hernández Adams
+    en: Portrait of Andrés Felipe Hernández Adams
 
 languages:
   - code: es
@@ -43,24 +60,62 @@ languages:
     level: native
   - code: en
     name: { es: Inglés, en: English }
-    level: 'TODO: nivel MCER (A1–C2)'
+    level: B1
+    detail: { es: Conversacional, en: Conversational }
+
+# Línea de tiempo de «Sobre mí», en orden cronológico. `end` (opcional) marca un rango.
+timeline:
+  - date: '2022'
+    kind: education
+    label:
+      es: Inicio de Ingeniería de Sistemas, Universidad ECCI
+      en: Started B.Sc. in Systems Engineering, Universidad ECCI
+  - date: 2024-02
+    end: 2024-06
+    kind: work
+    label:
+      es: Desarrollador web, sitio de la emisora ECCI
+      en: Web Developer, ECCI radio website
+  - date: '2025'
+    end: '2026'
+    kind: work
+    label:
+      es: Aprendiz de Infraestructura TI, Entelgy Colombia
+      en: IT Infrastructure Apprentice, Entelgy Colombia
+  - date: 2025-10
+    kind: cert
+    label: { es: 'CRTA, CyberWarFare Labs', en: 'CRTA, CyberWarFare Labs' }
+  - date: 2026-03
+    kind: education
+    label:
+      es: Tecnólogo en Desarrollo Informático, ECCI
+      en: Technologist in Software Development, ECCI
+  - date: 2026-08
+    end: 2026-10
+    kind: work
+    label:
+      es: BillarPro en producción, Billares Mixtos El Globo
+      en: BillarPro in production, Billares Mixtos El Globo
+  - date: 2026-12
+    kind: cert
+    label: { es: 'AD-RTS, CyberWarFare Labs', en: 'AD-RTS, CyberWarFare Labs' }
 
 # Rutas relativas, sin "/" inicial. Los PDF van en public/cv/.
 cv:
-  es: 'TODO: cv/nombre-es.pdf'
-  en: 'TODO: cv/nombre-en.pdf'
+  es: cv/CV_Andres_Hernandez_ES.pdf
+  en: cv/CV_Andres_Hernandez_EN.pdf
 
 # Los tags deben escribirse exactamente igual que en los `tags` de entries.yaml.
 skills:
   - id: offensive
     label: { es: Ofensiva, en: Offensive security }
-    tags: ['TODO']
+    tags: [Active Directory, Kerberos, BloodHound, Impacket, Burp Suite, OWASP Top 10, MITRE ATT&CK]
   - id: appsec-devsecops
     label: { es: AppSec / DevSecOps, en: AppSec / DevSecOps }
-    tags: ['TODO']
+    tags: [Secure code review, CSP, JWT, GitHub Actions, gitleaks, Semgrep, Zod]
   - id: development
     label: { es: Desarrollo, en: Development }
-    tags: ['TODO']
+    tags: [TypeScript, Angular, React, Node.js, Python, Firebase, SQL]
   - id: cloud-infra
     label: { es: Cloud e infra, en: Cloud & infrastructure }
-    tags: ['TODO']
+    tags: [AWS Amplify, Windows Server, Group Policy, Intune, BitLocker, ISO 27001]

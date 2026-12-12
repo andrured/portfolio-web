@@ -2,21 +2,289 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="es" target-language="en" datatype="plaintext" original="ng2.template">
     <body>
-      <trans-unit id="home.pageTitle" datatype="html">
-        <source>Andrés Hernández · AppSec / DevSecOps · Red Team</source>
-        <target>Andrés Hernández · AppSec / DevSecOps · Red Team</target>
+      <trans-unit id="home.about.kind.education" datatype="html">
+        <source>Formación</source>
+        <target>Education</target>
       </trans-unit>
-      <trans-unit id="home.meta" datatype="html">
-        <source> Portafolio · en construcción </source>
-        <target> Portfolio · under construction </target>
+      <trans-unit id="home.about.kind.work" datatype="html">
+        <source>Trabajo</source>
+        <target>Work</target>
       </trans-unit>
-      <trans-unit id="home.title" datatype="html">
-        <source> Andrés Hernández </source>
-        <target> Andrés Hernández </target>
+      <trans-unit id="home.about.kind.cert" datatype="html">
+        <source>Certificación</source>
+        <target>Certification</target>
       </trans-unit>
-      <trans-unit id="home.role" datatype="html">
-        <source> AppSec / DevSecOps · Red Team </source>
-        <target> AppSec / DevSecOps · Red Team </target>
+      <trans-unit id="home.about.label" datatype="html">
+        <source>Sobre mí</source>
+        <target>About me</target>
+      </trans-unit>
+      <trans-unit id="home.about.heading" datatype="html">
+        <source>Sobre mí</source>
+        <target>About me</target>
+      </trans-unit>
+      <trans-unit id="home.about.lead" datatype="html">
+        <source>Formación, enfoque y lo que busco.</source>
+        <target>Background, focus and what I am looking for.</target>
+      </trans-unit>
+      <trans-unit id="home.certs.label" datatype="html">
+        <source>Certificaciones</source>
+        <target>Certifications</target>
+      </trans-unit>
+      <trans-unit id="home.certs.heading" datatype="html">
+        <source>Certificaciones</source>
+        <target>Certifications</target>
+      </trans-unit>
+      <trans-unit id="home.certs.lead" datatype="html">
+        <source>Credenciales verificables y qué demostré en cada una.</source>
+        <target>Verifiable credentials and what I demonstrated in each one.</target>
+      </trans-unit>
+      <trans-unit id="home.contact.email" datatype="html">
+        <source>Email</source>
+        <target>Email</target>
+      </trans-unit>
+      <trans-unit id="home.contact.label" datatype="html">
+        <source>Contacto</source>
+        <target>Contact</target>
+      </trans-unit>
+      <trans-unit id="home.contact.heading" datatype="html">
+        <source>Contacto</source>
+        <target>Contact</target>
+      </trans-unit>
+      <trans-unit id="home.contact.lead" datatype="html">
+        <source>Escríbeme o revisa mi trabajo en GitHub y LinkedIn.</source>
+        <target>Write to me or check out my work on GitHub and LinkedIn.</target>
+      </trans-unit>
+      <trans-unit id="home.hero.copy.copied" datatype="html">
+        <source>Email copiado</source>
+        <target>Email copied</target>
+      </trans-unit>
+      <trans-unit id="home.hero.copy.label" datatype="html">
+        <source>Copiar email</source>
+        <target>Copy email</target>
+      </trans-unit>
+      <trans-unit id="home.status.title" datatype="html">
+        <source> Panel de estado </source>
+        <target> Status panel </target>
+      </trans-unit>
+      <trans-unit id="home.status.location" datatype="html">
+        <source>Ubicación</source>
+        <target>Location</target>
+      </trans-unit>
+      <trans-unit id="home.status.focus" datatype="html">
+        <source>Enfoque</source>
+        <target>Focus</target>
+      </trans-unit>
+      <trans-unit id="home.status.certs" datatype="html">
+        <source>Certs</source>
+        <target>Certs</target>
+      </trans-unit>
+      <trans-unit id="home.status.languages" datatype="html">
+        <source>Idiomas</source>
+        <target>Languages</target>
+      </trans-unit>
+      <trans-unit id="home.status.lastLab" datatype="html">
+        <source>Último lab</source>
+        <target>Latest lab</target>
+      </trans-unit>
+      <trans-unit id="home.level.native" datatype="html">
+        <source>Nativo</source>
+        <target>Native</target>
+      </trans-unit>
+      <trans-unit id="home.level.c2" datatype="html">
+        <source>Dominio (C2)</source>
+        <target>Proficient (C2)</target>
+      </trans-unit>
+      <trans-unit id="home.level.c1" datatype="html">
+        <source>Avanzado (C1)</source>
+        <target>Advanced (C1)</target>
+      </trans-unit>
+      <trans-unit id="home.level.b2" datatype="html">
+        <source>Intermedio alto (B2)</source>
+        <target>Upper intermediate (B2)</target>
+      </trans-unit>
+      <trans-unit id="home.level.b1" datatype="html">
+        <source>Intermedio (B1)</source>
+        <target>Intermediate (B1)</target>
+      </trans-unit>
+      <trans-unit id="home.level.a2" datatype="html">
+        <source>Básico (A2)</source>
+        <target>Elementary (A2)</target>
+      </trans-unit>
+      <trans-unit id="home.level.a1" datatype="html">
+        <source>Inicial (A1)</source>
+        <target>Beginner (A1)</target>
+      </trans-unit>
+      <trans-unit id="home.hero.cv.es" datatype="html">
+        <source>(descargar PDF, español)</source>
+        <target>(download PDF, Spanish)</target>
+      </trans-unit>
+      <trans-unit id="home.hero.cv.en" datatype="html">
+        <source>(descargar PDF, inglés)</source>
+        <target>(download PDF, English)</target>
+      </trans-unit>
+      <trans-unit id="home.hero.copy.done" datatype="html">
+        <source>Email copiado al portapapeles.</source>
+        <target>Email copied to the clipboard.</target>
+      </trans-unit>
+      <trans-unit id="home.hero.copy.fallback" datatype="html">
+        <source>No se pudo copiar; abriendo tu cliente de correo.</source>
+        <target>Could not copy; opening your email client.</target>
+      </trans-unit>
+      <trans-unit id="home.nav.about" datatype="html">
+        <source>Sobre mí</source>
+        <target>About me</target>
+      </trans-unit>
+      <trans-unit id="home.nav.skills" datatype="html">
+        <source>Skills</source>
+        <target>Skills</target>
+      </trans-unit>
+      <trans-unit id="home.nav.certs" datatype="html">
+        <source>Certificaciones</source>
+        <target>Certifications</target>
+      </trans-unit>
+      <trans-unit id="home.nav.projects" datatype="html">
+        <source>Proyectos</source>
+        <target>Projects</target>
+      </trans-unit>
+      <trans-unit id="home.nav.contact" datatype="html">
+        <source>Contacto</source>
+        <target>Contact</target>
+      </trans-unit>
+      <trans-unit id="home.projects.filter.all" datatype="html">
+        <source>Todo</source>
+        <target>All</target>
+      </trans-unit>
+      <trans-unit id="home.projects.filter.dev" datatype="html">
+        <source>Desarrollo</source>
+        <target>Development</target>
+      </trans-unit>
+      <trans-unit id="home.projects.filter.security" datatype="html">
+        <source>Ciberseguridad</source>
+        <target>Cybersecurity</target>
+      </trans-unit>
+      <trans-unit id="home.projects.filter.writeup" datatype="html">
+        <source>Write-ups</source>
+        <target>Write-ups</target>
+      </trans-unit>
+      <trans-unit id="home.projects.filter.lab" datatype="html">
+        <source>Labs</source>
+        <target>Labs</target>
+      </trans-unit>
+      <trans-unit id="home.projects.empty.all" datatype="html">
+        <source>Todavía no hay nada publicado aquí.</source>
+        <target>Nothing published here yet.</target>
+      </trans-unit>
+      <trans-unit id="home.projects.empty.dev" datatype="html">
+        <source>Todavía no hay proyectos de desarrollo publicados.</source>
+        <target>No development projects published yet.</target>
+      </trans-unit>
+      <trans-unit id="home.projects.empty.security" datatype="html">
+        <source>Todavía no hay entradas de ciberseguridad publicadas.</source>
+        <target>No cybersecurity entries published yet.</target>
+      </trans-unit>
+      <trans-unit id="home.projects.empty.writeup" datatype="html">
+        <source>Todavía no hay write-ups publicados.</source>
+        <target>No write-ups published yet.</target>
+      </trans-unit>
+      <trans-unit id="home.projects.empty.lab" datatype="html">
+        <source>Todavía no hay labs documentados.</source>
+        <target>No labs documented yet.</target>
+      </trans-unit>
+      <trans-unit id="home.projects.filters" datatype="html">
+        <source>Filtros</source>
+        <target>Filters</target>
+      </trans-unit>
+      <trans-unit id="home.projects.tag" datatype="html">
+        <source>Etiqueta:</source>
+        <target>Tag:</target>
+      </trans-unit>
+      <trans-unit id="home.projects.clearTag" datatype="html">
+        <source>Quitar etiqueta</source>
+        <target>Clear tag</target>
+      </trans-unit>
+      <trans-unit id="home.projects.results" datatype="html">
+        <source>{VAR_PLURAL, plural, =0 {Sin resultados} =1 {1 resultado} other {<x id="INTERPOLATION"/> resultados}}</source>
+        <target>{VAR_PLURAL, plural, =0 {No results} =1 {1 result} other {<x id="INTERPOLATION"/> results}}</target>
+      </trans-unit>
+      <trans-unit id="home.projects.seeAll" datatype="html">
+        <source>Ver todo</source>
+        <target>See all</target>
+      </trans-unit>
+      <trans-unit id="home.projects.label" datatype="html">
+        <source>Proyectos</source>
+        <target>Projects</target>
+      </trans-unit>
+      <trans-unit id="home.projects.heading" datatype="html">
+        <source>Proyectos y documentación</source>
+        <target>Projects and documentation</target>
+      </trans-unit>
+      <trans-unit id="home.projects.lead" datatype="html">
+        <source>Demos, repositorios y write-ups. Cada enlace abre en otra pestaña.</source>
+        <target>Demos, repositories and write-ups. Every link opens in a new tab.</target>
+      </trans-unit>
+      <trans-unit id="home.projects.empty.tag" datatype="html">
+        <source>Sin resultados para «<x id="tag" equiv-text="tag"/>» en <x id="filter" equiv-text="label"/></source>
+        <target>No results for “<x id="tag" equiv-text="tag"/>” in <x id="filter" equiv-text="label"/></target>
+      </trans-unit>
+      <trans-unit id="home.footer.build" datatype="html">
+        <source>Último build</source>
+        <target>Last build</target>
+      </trans-unit>
+      <trans-unit id="home.nav.label" datatype="html">
+        <source>Secciones</source>
+        <target>Sections</target>
+      </trans-unit>
+      <trans-unit id="home.skills.evidence" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {(1 entrada)} other {(<x id="INTERPOLATION"/> entradas)}}</source>
+        <target>{VAR_PLURAL, plural, =1 {(1 entry)} other {(<x id="INTERPOLATION"/> entries)}}</target>
+      </trans-unit>
+      <trans-unit id="home.attack.title" datatype="html">
+        <source> Cobertura ATT&amp;CK </source>
+        <target> ATT&amp;CK coverage </target>
+      </trans-unit>
+      <trans-unit id="home.attack.techniques" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 técnica} other {<x id="INTERPOLATION"/> técnicas}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 technique} other {<x id="INTERPOLATION"/> techniques}}</target>
+      </trans-unit>
+      <trans-unit id="home.attack.tactics" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 táctica} other {<x id="INTERPOLATION"/> tácticas}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 tactic} other {<x id="INTERPOLATION"/> tactics}}</target>
+      </trans-unit>
+      <trans-unit id="home.attack.cell" datatype="html">
+        <source>{VAR_PLURAL, plural, =0 {sin técnicas} =1 {1 técnica} other {<x id="INTERPOLATION"/> técnicas}}</source>
+        <target>{VAR_PLURAL, plural, =0 {no techniques} =1 {1 technique} other {<x id="INTERPOLATION"/> techniques}}</target>
+      </trans-unit>
+      <trans-unit id="home.skills.label" datatype="html">
+        <source>Skills</source>
+        <target>Skills</target>
+      </trans-unit>
+      <trans-unit id="home.skills.heading" datatype="html">
+        <source>Skills y evidencia</source>
+        <target>Skills and evidence</target>
+      </trans-unit>
+      <trans-unit id="home.skills.lead" datatype="html">
+        <source>Cada skill muestra cuántas entradas lo evidencian y enlaza a ellas.</source>
+        <target>Each skill shows how many entries back it up and links to them.</target>
+      </trans-unit>
+      <trans-unit id="home.stats.label" datatype="html">
+        <source>Métricas</source>
+        <target>Metrics</target>
+      </trans-unit>
+      <trans-unit id="home.stats.certs" datatype="html">
+        <source>Certificaciones</source>
+        <target>Certifications</target>
+      </trans-unit>
+      <trans-unit id="home.stats.labs" datatype="html">
+        <source>Labs documentados</source>
+        <target>Documented labs</target>
+      </trans-unit>
+      <trans-unit id="home.stats.projects" datatype="html">
+        <source>Proyectos</source>
+        <target>Projects</target>
+      </trans-unit>
+      <trans-unit id="home.stats.techniques" datatype="html">
+        <source>Técnicas ATT&amp;CK únicas</source>
+        <target>Unique ATT&amp;CK techniques</target>
       </trans-unit>
       <trans-unit id="ui.badge.project" datatype="html">
         <source>Proyecto</source>
@@ -33,6 +301,18 @@
       <trans-unit id="ui.badge.cert" datatype="html">
         <source>Certificación</source>
         <target>Certification</target>
+      </trans-unit>
+      <trans-unit id="ui.certCard.kind" datatype="html">
+        <source>Certificación</source>
+        <target>Certification</target>
+      </trans-unit>
+      <trans-unit id="ui.certCard.verify" datatype="html">
+        <source>Verificar</source>
+        <target>Verify</target>
+      </trans-unit>
+      <trans-unit id="ui.certCard.proved" datatype="html">
+        <source>Qué demostré</source>
+        <target>What I demonstrated</target>
       </trans-unit>
       <trans-unit id="ui.entry.previewAlt" datatype="html">
         <source>Vista previa de <x id="INTERPOLATION" equiv-text="{{ title() }}"/></source>
@@ -83,8 +363,8 @@
         <target>Language</target>
       </trans-unit>
       <trans-unit id="ui.mitre.label" datatype="html">
-        <source>Técnica ATT&amp;CK <x id="id" equiv-text="id"/> — <x id="name" equiv-text="name"/></source>
-        <target>ATT&amp;CK technique <x id="id" equiv-text="id"/> — <x id="name" equiv-text="name"/></target>
+        <source><x id="id" equiv-text="id"/> · ATT&amp;CK: <x id="name" equiv-text="name"/></source>
+        <target><x id="id" equiv-text="id"/> · ATT&amp;CK: <x id="name" equiv-text="name"/></target>
       </trans-unit>
     </body>
   </file>

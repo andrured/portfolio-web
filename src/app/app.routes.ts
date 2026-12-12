@@ -4,8 +4,8 @@ import { devRoutes } from './dev/dev.routes';
 export const routes: Routes = [
   {
     path: '',
+    // El título y la descripción los fija el propio Home desde profile.yaml, según el idioma.
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
-    title: $localize`:@@home.pageTitle:Andrés Hernández · AppSec / DevSecOps · Red Team`,
   },
   ...devRoutes,
 ];

@@ -8,11 +8,20 @@
 //   - con STRICT_CONTENT=1, para cualquier otro entorno que despliegue o para el workflow de main.
 //
 // Node >= 22.18 importa los esquemas .ts directamente (type stripping).
-import { readFile, access } from 'node:fs/promises';
+import { readFile, readdir, access, mkdir, writeFile } from 'node:fs/promises';
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { entriesSchema } from '../src/content/entries.schema.ts';
-import { profileSchema, TODO_PATTERN, TODO_PLACEHOLDER } from '../src/content/profile.schema.ts';
+import {
+  photoVariants,
+  profileSchema,
+  TODO_PATTERN,
+  TODO_PLACEHOLDER,
+} from '../src/content/profile.schema.ts';
+
+// --quiet: genera content.ts y solo imprime errores (lo usan los hooks pre*). --verbose: detalle de avisos.
+const quiet = process.argv.includes('--quiet');
+const verbose = process.argv.includes('--verbose');
 
 const root = new URL('../', import.meta.url);
 const strictReason = process.env.AWS_BRANCH
@@ -71,6 +80,23 @@ for (const [lang, file] of Object.entries(profile.data?.cv ?? {})) {
   if (!isPlaceholder(file) && !(await exists(file)))
     errors.push(`profile.yaml › cv.${lang}: falta public/${file}`);
 }
+if (profile.data) {
+  // Solo se publican las variantes optimizadas (sin EXIF). El original vive en media-src/
+  // (gitignored) y no se exige aquí: en CI y en Amplify no existe.
+  const { name } = profile.data.photo;
+  for (const file of photoVariants(name)) {
+    if (!(await exists(file)))
+      errors.push(`profile.yaml › photo: falta public/${file} (corre npm run optimize:photo)`);
+  }
+  // Ningún original (jpg/png, posible EXIF) puede quedar en public/img/.
+  const imgDir = new URL('public/img/', root);
+  const published = await readdir(imgDir).catch(() => []);
+  for (const file of published.filter((f) => /\.(jpe?g|png)$/i.test(f))) {
+    errors.push(
+      `public/img/${file}: no publiques originales (pueden traer EXIF); muévelo a media-src/`,
+    );
+  }
+}
 
 // 2. Vocabulario de tags: un solo texto por tag en entries, y skills escritos igual.
 if (entries.data && profile.data) {
@@ -89,20 +115,27 @@ if (entries.data && profile.data) {
     }
   }
 
+  const unevidenced = [];
   for (const group of profile.data.skills) {
     for (const tag of group.tags) {
       if (isPlaceholder(tag)) continue;
       const match = canonical.get(normalize(tag));
       if (match === undefined) {
-        warnings.push(
-          `profile.yaml › skills.${group.id}: "${tag}" todavía no tiene entradas que lo evidencien`,
-        );
+        unevidenced.push(`profile.yaml › skills.${group.id}: "${tag}"`);
       } else if (match !== tag) {
         errors.push(
           `profile.yaml › skills.${group.id}: "${tag}" debe escribirse "${match}", como en entries.yaml`,
         );
       }
     }
+  }
+
+  // Un solo aviso con el total; el detalle solo con --verbose.
+  if (unevidenced.length > 0) {
+    warnings.push(
+      `${unevidenced.length} skills sin entradas que los evidencien` +
+        (verbose ? `:\n${indent(unevidenced.join('\n'))}` : ' (usa --verbose para el detalle)'),
+    );
   }
 }
 
@@ -118,13 +151,36 @@ if (todos.length > 0) {
   else warnings.push(message);
 }
 
+// 4. Contenido validado para la app: un módulo TS tipado (src/content/generated/, gitignored).
+// Así el bundle no incluye zod ni el parser YAML, y el compilador comprueba los datos reales.
+async function writeGenerated() {
+  const dir = new URL('src/content/generated/', root);
+  await mkdir(dir, { recursive: true });
+  const site = {
+    profile: profile.data,
+    entries: entries.data,
+    builtAt: new Date().toISOString(),
+    photoVariants: photoVariants(profile.data.photo.name),
+  };
+  const source = [
+    '// GENERADO por scripts/validate-content.mjs — no editar ni versionar.',
+    "import type { SiteContent } from '../site-content';",
+    '',
+    `export const content: SiteContent = ${JSON.stringify(site, null, 2)};`,
+    '',
+  ].join('\n');
+  await writeFile(new URL('content.ts', dir), source);
+}
+
 // Reporte.
-for (const w of warnings) console.warn(`⚠ ${w}`);
+if (!quiet) for (const w of warnings) console.warn(`⚠ ${w}`);
 if (errors.length > 0) {
   for (const e of errors) console.error(`✖ ${e}`);
   process.exit(1);
 }
-console.log(
-  `✔ Contenido válido: ${entries.data.length} entradas, perfil con ${profile.data.skills.length} grupos de skills` +
-    (warnings.length ? ` (${warnings.length} aviso(s))` : ''),
-);
+await writeGenerated();
+if (!quiet)
+  console.log(
+    `✔ Contenido válido: ${entries.data.length} entradas, perfil con ${profile.data.skills.length} grupos de skills` +
+      (warnings.length ? ` (${warnings.length} aviso(s))` : ''),
+  );

@@ -56,9 +56,23 @@ const timeZone = orTodo(
     .refine((tz) => timeZones.has(tz), 'Zona horaria IANA inválida (p. ej. America/Bogota)'),
 );
 
+// Nombre de archivo sin puntos ni barras extra: letras, dígitos, "-" y "_" (p. ej. CV_Andres_Hernandez_ES.pdf).
 const cvPath = orTodo(
-  z.string().regex(/^cv\/[a-z0-9-]+\.pdf$/, 'Usa cv/<archivo>.pdf (relativo, sin "/" inicial)'),
+  z.string().regex(/^cv\/[A-Za-z0-9_-]+\.pdf$/, 'Usa cv/<archivo>.pdf (relativo, sin "/" inicial)'),
 );
+
+/** Anchos (px) de las variantes de la foto: 1x y 2x del avatar de 176 px del hero. */
+export const PHOTO_WIDTHS = [176, 352] as const;
+export const PHOTO_FORMATS = ['avif', 'webp'] as const;
+
+/**
+ * El original vive en `media-src/<name>.jpg|jpeg|png` (en .gitignore: puede traer EXIF con GPS o
+ * dispositivo) y NUNCA se publica. Solo se publican sus variantes, sin metadatos:
+ * `andres` → `img/andres-176.avif`, `img/andres-176.webp`, … (las genera scripts/optimize-photo.mjs).
+ */
+export function photoVariants(name: string): string[] {
+  return PHOTO_WIDTHS.flatMap((w) => PHOTO_FORMATS.map((ext) => `img/${name}-${w}.${ext}`));
+}
 
 const paragraphs = z.array(text).min(1, 'Al menos un párrafo').max(3, 'Máximo 3 párrafos');
 
@@ -69,10 +83,32 @@ export const skillGroupSchema = z.strictObject({
   tags: z.array(text).min(1),
 });
 
+/** Hito de la línea de tiempo de «Sobre mí». Opcional: solo se muestra si el perfil la define. */
+const timelineDate = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'Usa YYYY o YYYY-MM');
+
+/** Primer mes del periodo (`YYYY` → `YYYY-01`) o último (`YYYY` → `YYYY-12`), para comparar. */
+const startOf = (d: string) => (d.length === 4 ? `${d}-01` : d);
+const endOf = (d: string) => (d.length === 4 ? `${d}-12` : d);
+
+export const timelineItemSchema = z
+  .strictObject({
+    date: timelineDate,
+    /** Fin del periodo (rangos). Debe ser igual o posterior a `date`. */
+    end: timelineDate.optional(),
+    kind: z.enum(['education', 'work', 'cert']),
+    label: bilingual(80),
+  })
+  .refine((item) => item.end === undefined || endOf(item.end) >= startOf(item.date), {
+    path: ['end'],
+    message: '`end` no puede ser anterior a `date`',
+  });
+
 export const profileSchema = z.strictObject({
   name: text,
   role: bilingual(80),
   pitch: bilingual(160),
+  /** Enfoque profesional, en una línea (panel de estado del hero). */
+  focus: bilingual(120),
   bio: z
     .strictObject({ es: paragraphs, en: paragraphs })
     .refine((bio) => bio.es.length === bio.en.length, 'ES y EN deben tener los mismos párrafos'),
@@ -86,16 +122,25 @@ export const profileSchema = z.strictObject({
   }),
   email: orTodo(z.email('Email inválido')),
   links: z.object({ github: httpsUrl, linkedin: httpsUrl }).catchall(httpsUrl),
+  photo: z.strictObject({
+    /** Nombre base, sin carpeta ni extensión: el original es media-src/<name>.jpg (no publicado). */
+    name: kebab,
+    alt: bilingual(120),
+  }),
   languages: z
     .array(
       z.strictObject({
         code: z.string().regex(/^[a-z]{2}$/, 'Código ISO 639-1 (es, en…)'),
         name: bilingual(30),
         level: orTodo(z.enum(['native', 'C2', 'C1', 'B2', 'B1', 'A2', 'A1'])),
+        /** Matiz opcional junto al nivel, p. ej. "Conversacional". */
+        detail: bilingual(30).optional(),
       }),
     )
     .min(1),
   cv: z.strictObject({ es: cvPath, en: cvPath }),
+  /** Línea de tiempo opcional (hasta 8 hitos). No inventes fechas: añádela solo con datos reales. */
+  timeline: z.array(timelineItemSchema).min(1).max(8).optional(),
   skills: z
     .array(skillGroupSchema)
     .min(1)
@@ -122,4 +167,5 @@ export const profileSchema = z.strictObject({
 });
 
 export type Profile = z.infer<typeof profileSchema>;
+export type TimelineItem = z.infer<typeof timelineItemSchema>;
 export type SkillGroup = z.infer<typeof skillGroupSchema>;

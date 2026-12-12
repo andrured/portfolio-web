@@ -1,6 +1,6 @@
 import type { Entry } from '../../../content/entries.schema';
 
-/** Datos falsos solo para `/dev/ui`. Nunca se importan fuera de `src/app/dev/`. */
+/** Datos falsos solo para `/dev/ui` y `/dev/home`. Nunca se importan fuera de `src/app/dev/`. */
 export const FIXTURE_ENTRIES: readonly Entry[] = [
   {
     id: 'fixture-showcase-secure-api-gateway',
@@ -8,7 +8,10 @@ export const FIXTURE_ENTRIES: readonly Entry[] = [
     category: 'security',
     featured: true,
     date: '2026-03',
-    title: { es: 'Gateway de API con validación estricta', en: 'API gateway with strict validation' },
+    title: {
+      es: 'Gateway de API con validación estricta',
+      en: 'API gateway with strict validation',
+    },
     summary: {
       es: 'Proxy con validación de esquemas, rate limiting y registro de auditoría para APIs internas.',
       en: 'Proxy with schema validation, rate limiting and audit logging for internal APIs.',
@@ -55,7 +58,10 @@ export const FIXTURE_ENTRIES: readonly Entry[] = [
     category: 'security',
     featured: false,
     date: '2026-01',
-    title: { es: 'Delegación Kerberos en un dominio de laboratorio', en: 'Kerberos delegation in a lab domain' },
+    title: {
+      es: 'Delegación Kerberos en un dominio de laboratorio',
+      en: 'Kerberos delegation in a lab domain',
+    },
     summary: {
       es: 'Cadena de ataque sobre un AD de pruebas: enumeración, roasting y movimiento lateral.',
       en: 'Attack chain on a test AD: enumeration, roasting and lateral movement.',
@@ -84,6 +90,7 @@ export const FIXTURE_ENTRIES: readonly Entry[] = [
   {
     id: 'fixture-showcase-cert',
     type: 'cert',
+    issuer: 'Entidad de ejemplo',
     category: 'security',
     featured: false,
     date: '2026-02',
@@ -99,5 +106,88 @@ export const FIXTURE_ENTRIES: readonly Entry[] = [
     },
     tags: ['Active Directory', 'Red Team'],
     mitre: ['T1558.003'],
+  },
+  {
+    id: 'fixture-showcase-cert-two',
+    type: 'cert',
+    issuer: 'Otra entidad de ejemplo',
+    category: 'security',
+    featured: false,
+    date: '2025-06',
+    title: { es: 'Segunda certificación de ejemplo', en: 'Second sample certification' },
+    summary: {
+      es: 'Evaluación práctica de endurecimiento de Windows y políticas de grupo.',
+      en: 'Hands-on assessment on Windows hardening and group policy.',
+    },
+    preview: { image: 'certs/fixture-showcase-cert-two.png' },
+    links: { verify: 'https://example.com/verify/def', docs: 'https://example.com/docs/cert-two' },
+    tags: ['Group Policy', 'Windows Server'],
+    mitre: ['T1649', 'T1484'],
+  },
+  {
+    id: 'fixture-showcase-ad-lab',
+    type: 'lab',
+    category: 'security',
+    featured: false,
+    date: '2026-04',
+    title: { es: 'Laboratorio de dominio completo', en: 'Full domain lab' },
+    summary: {
+      es: 'Del acceso inicial al control del dominio sobre un entorno propio de pruebas.',
+      en: 'From initial access to domain control on a purpose-built test environment.',
+    },
+    preview: { image: 'previews/fixture-showcase-ad-lab.avif' },
+    links: { docs: 'https://example.com/docs/ad-lab' },
+    tags: ['Active Directory', 'Kerberos', 'Impacket'],
+    mitre: ['T1558.003', 'T1021.002', 'T1046', 'T1110.003'],
+  },
+  {
+    id: 'fixture-showcase-portfolio-site',
+    type: 'project',
+    category: 'dev',
+    featured: false,
+    date: '2026-05',
+    title: { es: 'Sitio estático con CSP estricta', en: 'Static site with strict CSP' },
+    summary: {
+      es: 'Sitio generado en build con cabeceras de seguridad y política de contenido sin inline.',
+      en: 'Build-time generated site with security headers and an inline-free content policy.',
+    },
+    preview: { image: 'previews/fixture-showcase-portfolio-site.avif' },
+    links: { demo: 'https://example.com/demo/site', repo: 'https://example.com/repo/site' },
+    tags: ['Angular', 'TypeScript', 'CSP', 'AWS Amplify'],
+  },
+  {
+    id: 'fixture-showcase-ci-pipeline',
+    type: 'project',
+    category: 'security',
+    featured: true,
+    date: '2025-12',
+    title: { es: 'Pipeline de CI con escaneo de secretos', en: 'CI pipeline with secret scanning' },
+    summary: {
+      es: 'Flujo de integración con análisis estático, auditoría de dependencias y detección de secretos.',
+      en: 'Integration workflow with static analysis, dependency audit and secret detection.',
+    },
+    highlights: {
+      es: ['Bloquea el merge si hay secretos o hallazgos altos.', 'Reglas de Semgrep propias.'],
+      en: ['Blocks the merge on secrets or high findings.', 'Custom Semgrep rules.'],
+    },
+    preview: { image: 'previews/fixture-showcase-ci-pipeline.avif' },
+    links: { repo: 'https://example.com/repo/ci' },
+    tags: ['GitHub Actions', 'gitleaks', 'Semgrep', 'Zod'],
+  },
+  {
+    id: 'fixture-showcase-jwt-review',
+    type: 'writeup',
+    category: 'security',
+    featured: false,
+    date: '2025-12',
+    title: { es: 'Revisión de autenticación con JWT', en: 'JWT authentication review' },
+    summary: {
+      es: 'Análisis de una API con tokens mal validados y cómo corregirlo.',
+      en: 'Analysis of an API with poorly validated tokens and how to fix it.',
+    },
+    preview: { image: 'previews/fixture-showcase-jwt-review.avif' },
+    links: { docs: 'https://example.com/docs/jwt' },
+    tags: ['JWT', 'Secure code review', 'Burp Suite'],
+    mitre: ['T1190', 'T1078'],
   },
 ];

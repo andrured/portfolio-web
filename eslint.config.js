@@ -5,6 +5,7 @@ import tseslint from 'typescript-eslint';
 import angular from 'angular-eslint';
 
 export default defineConfig([
+  { ignores: ['src/content/generated/**'] },
   {
     files: ['**/*.ts'],
     extends: [

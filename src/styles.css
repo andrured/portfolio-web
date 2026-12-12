@@ -25,8 +25,8 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
   /* Escala tipográfica (tamaño / interlineado). */
-  --text-hero: 40px;
-  --text-hero--line-height: 44px;
+  --text-hero: clamp(32px, 9vw, 40px);
+  --text-hero--line-height: 1.1;
   --text-h2: 28px;
   --text-h2--line-height: 34px;
   --text-h3: 18px;
@@ -62,5 +62,19 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+/* Entrada al hacer scroll (directiva Reveal): una vez, 8 px, 200 ms. Solo transform y opacity. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal='pending'] {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  [data-reveal='in'] {
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
   }
 }

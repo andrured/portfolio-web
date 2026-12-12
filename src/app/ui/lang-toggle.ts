@@ -37,9 +37,8 @@ function splitUrl(url: string): { base: string; hash: string } {
               [href]="lang.href"
               [attr.hreflang]="lang.code"
               [attr.lang]="lang.code"
-              [attr.aria-label]="lang.name"
               [attr.aria-current]="lang.active ? 'true' : null"
-              >{{ lang.label }}</a
+              >{{ lang.label }}<span class="sr-only"> · {{ lang.name }}</span></a
             >
           </li>
         }
