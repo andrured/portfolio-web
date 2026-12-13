@@ -2,7 +2,9 @@
 // Comprueba el build estático antes de desplegar (lo corre el CI después de `npm run build`):
 // - nada de /dev ni fixtures en producción;
 // - ningún script inline ejecutable ni handler on*= (la CSP es script-src 'self', sin hashes);
-// - existen la home y la 404 de cada idioma, y .well-known/security.txt con Expires en el futuro.
+// - existen la home y la 404 de cada idioma, y .well-known/security.txt con Expires en el futuro;
+// - robots.txt apunta al sitemap.xml, y el sitemap lista /es/ y /en/ con sus hreflang, todo en el mismo
+//   origen https.
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,7 +28,7 @@ const exists = (path) =>
   );
 
 for (const locale of LOCALES) {
-  for (const page of ['index.html', '404/index.html', '.well-known/security.txt']) {
+  for (const page of ['index.html', '404/index.html', '.well-known/security.txt', 'robots.txt', 'sitemap.xml']) {
     if (!(await exists(join(DIST, locale, page)))) errors.push(`falta ${locale}/${page}`);
   }
   if (await exists(join(DIST, locale, 'dev')))
@@ -61,4 +63,30 @@ if (errors.length) {
   for (const e of errors) console.error(`✖ ${e}`);
   process.exit(1);
 }
-console.log('✔ dist listo: sin /dev, sin scripts inline, 404 y security.txt por idioma');
+// robots.txt y sitemap.xml: se sirven en la raíz con un rewrite a /es/ (amplify/custom-rules.json).
+{
+  const robots = await readFile(join(DIST, 'es', 'robots.txt'), 'utf8').catch(() => '');
+  const sitemap = await readFile(join(DIST, 'es', 'sitemap.xml'), 'utf8').catch(() => '');
+  const sitemapUrl = robots.match(/^Sitemap:\s*(\S+)\s*$/m)?.[1];
+  let origin = '';
+  try {
+    const url = new URL(sitemapUrl ?? '');
+    if (url.protocol !== 'https:' || url.pathname !== '/sitemap.xml') throw new Error();
+    origin = url.origin;
+  } catch {
+    errors.push('robots.txt: falta "Sitemap: https://<origen>/sitemap.xml"');
+  }
+  if (origin) {
+    const urls = [...sitemap.matchAll(/(?:<loc>|href=")([^<"]+)/g)].map((m) => m[1]);
+    if (urls.some((u) => !u.startsWith(origin + '/')))
+      errors.push(`sitemap.xml: todas las URLs deben estar en ${origin}`);
+    for (const locale of LOCALES) {
+      if (!sitemap.includes(`<loc>${origin}/${locale}/</loc>`)) errors.push(`sitemap.xml: falta <loc> de /${locale}/`);
+      if (!sitemap.includes(`hreflang="${locale}" href="${origin}/${locale}/"`))
+        errors.push(`sitemap.xml: falta hreflang ${locale}`);
+    }
+    if (!/hreflang="x-default"/.test(sitemap)) errors.push('sitemap.xml: falta hreflang x-default');
+  }
+}
+
+console.log('✔ dist listo: sin /dev, sin scripts inline, 404, security.txt, robots.txt y sitemap por idioma');

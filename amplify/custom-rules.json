@@ -12,6 +12,18 @@
     "condition": null
   },
   {
+    "source": "/robots.txt",
+    "target": "/es/robots.txt",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/sitemap.xml",
+    "target": "/es/sitemap.xml",
+    "status": "200",
+    "condition": null
+  },
+  {
     "source": "/en/<*>",
     "target": "/en/404/index.html",
     "status": "404",

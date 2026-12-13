@@ -136,7 +136,7 @@ export class Skills {
 
   protected readonly label = $localize`:@@home.skills.label:Skills`;
   protected readonly heading = $localize`:@@home.skills.heading:Skills y evidencia`;
-  protected readonly lead = $localize`:@@home.skills.lead:Cada skill muestra cuántas entradas lo evidencian y enlaza a ellas.`;
+  protected readonly lead = $localize`:@@home.skills.lead:Cada skill muestra cuántas entradas lo evidencian.`;
 
   private readonly evidence = computed(() => tagEvidence(this.entries()));
   private readonly linkable = computed(() => linkableTags(this.entries()));

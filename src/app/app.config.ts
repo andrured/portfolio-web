@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
+import { provideInitialAnchorScroll } from './core/initial-anchor-scroll';
 import { provideClientHydration, withNoIncrementalHydration } from '@angular/platform-browser';
 
 /**
@@ -31,6 +32,8 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     provideAppInitializer(() => inject(ViewportScroller).setOffset(anchorOffset)),
+    // Ancla de la carga inicial (el Router la omite al hidratar); debe ir tras setOffset.
+    provideInitialAnchorScroll(),
     // Sin hidratación incremental (ni su event replay): así el HTML no lleva scripts inline y la CSP
     // puede ser script-src 'self' sin hashes. No se usa @defer (hydrate …) en la app.
     provideClientHydration(withNoIncrementalHydration()),

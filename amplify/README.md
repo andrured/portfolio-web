@@ -12,9 +12,11 @@ Se evalúan de arriba hacia abajo ([orden de redirecciones](https://docs.aws.ama
 
 1. `/` → `/es/` con **301**: el español es el idioma por defecto.
 2. `/.well-known/security.txt` → `/es/.well-known/security.txt` con **200** (rewrite): el archivo vive en la carpeta de cada idioma, pero RFC 9116 lo exige en la raíz.
-3. `/en/<*>` → `/en/404/index.html` con **404**: página no encontrada en inglés.
-4. `/es/<*>` → `/es/404/index.html` con **404**.
-5. `/<*>` → `/es/404/index.html` con **404**: cualquier otra ruta.
+3. `/robots.txt` → `/es/robots.txt` con **200**: los buscadores solo lo leen en la raíz.
+4. `/sitemap.xml` → `/es/sitemap.xml` con **200**: lo referencia `robots.txt`.
+5. `/en/<*>` → `/en/404/index.html` con **404**: página no encontrada en inglés.
+6. `/es/<*>` → `/es/404/index.html` con **404**.
+7. `/<*>` → `/es/404/index.html` con **404**: cualquier otra ruta.
 
 Una regla **404** solo actúa cuando la ruta pedida no existe ("404 redirects occur when a request points to an address that doesn't exist", [misma página](https://docs.aws.amazon.com/amplify/hosting/userguide/redirects.html#types-of-redirects)). Por eso `/<*>` no tapa `/es/main-*.js` ni ningún otro archivo real. En cambio, una regla **200** (rewrite) o **301/302** sí aplica aunque el archivo exista: no agregues una con comodín antes de las 404 sin revisar el orden.
 
@@ -58,6 +60,18 @@ Es el contenido de `amplify/custom-rules.json`, listo para pegar:
     "condition": null
   },
   {
+    "source": "/robots.txt",
+    "target": "/es/robots.txt",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/sitemap.xml",
+    "target": "/es/sitemap.xml",
+    "status": "200",
+    "condition": null
+  },
+  {
     "source": "/en/<*>",
     "target": "/en/404/index.html",
     "status": "404",
@@ -89,6 +103,8 @@ curl -sI $B/es/                   # 200 + CSP, HSTS, nosniff, Referrer-Policy, P
 curl -sI $B/es/no-existe          # 404 con la página de /es/404/ (text/html)
 curl -sI $B/en/no-existe          # 404 con la página de /en/404/
 curl -sI $B/.well-known/security.txt   # 200 text/plain
+curl -sI $B/robots.txt              # 200 text/plain
+curl -sI $B/sitemap.xml             # 200 XML con /es/ y /en/
 curl -sI $B/es/index.csr.html     # 404 (se borra en el build)
 curl -sI $B/es/$(curl -s $B/es/ | grep -o 'main-[A-Z0-9]*\.js' | head -1)   # Cache-Control: public, max-age=31536000, immutable
 ```
@@ -96,6 +112,10 @@ curl -sI $B/es/$(curl -s $B/es/ | grep -o 'main-[A-Z0-9]*\.js' | head -1)   # Ca
 - Si `/es/` responde **sin** `Content-Security-Policy`, Amplify no tomó `customHttp.yml`: confirma que el archivo está en la raíz del repo en la rama desplegada, revisa en **Hosting → Custom headers** qué muestra la consola y vuelve a desplegar.
 - Si un `Cache-Control` no coincide con lo esperado (por ejemplo en `/es/`), es la coincidencia de patrones de Amplify: ajusta el patrón en `customHttp.yml` (los de caché no se solapan entre sí).
 - En local, `npm run build && npm run serve:amplify` imita estos headers y reglas.
+
+## Dominio del sitio en robots.txt y sitemap.xml
+
+`public/robots.txt` y `public/sitemap.xml` llevan la URL absoluta del sitio (`https://main.d1hzddmy01hcne.amplifyapp.com`), porque los buscadores la exigen. Si conectas un dominio propio, cámbiala en los dos archivos y en los CV. `npm run check:dist` falla si robots.txt y el sitemap no usan el mismo origen https.
 
 ## Por qué Amplify Hosting y no el nuevo AWS Amplify (Gen 3)
 
