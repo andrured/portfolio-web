@@ -39,6 +39,25 @@
       T1021.002,
       T1114.002,
     ]
+- id: crt-id
+  type: cert
+  category: security
+  featured: true
+  date: '2026-12'
+  issuer: CyberWarFare Labs
+  title:
+    es: Certified Red Team Infra Dev (CRT-ID)
+    en: Certified Red Team Infra Dev (CRT-ID)
+  summary:
+    es: 'Infraestructura de red team: redirectors frente al C2, filtrado de tráfico y mezcla con tráfico web, con detección y hardening.'
+    en: 'Red team infrastructure: redirectors in front of C2, traffic filtering and blending into web traffic, with detection and hardening.'
+  preview:
+    image: certs/crt-id.webp
+  links:
+    verify: https://labs.cyberwarfare.live/credential/achievement/6b1f018aba125e8c16d467b3
+    docs: https://github.com/andrured/writeups/tree/main/certs/crt-id
+  tags: [MITRE ATT&CK]
+  mitre: [T1090.002, T1071.001, T1105, T1036]
 - id: crta
   type: cert
   category: security
