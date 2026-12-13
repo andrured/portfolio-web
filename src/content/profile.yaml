@@ -20,11 +20,11 @@ focus:
 bio:
   es:
     - 'Soy estudiante de último semestre de Ingeniería de Sistemas en la Universidad ECCI y tecnólogo en Desarrollo Informático. Me enfoco en seguridad de aplicaciones y DevSecOps: software que sea seguro desde el diseño, no parchado al final.'
-    - 'Vengo del red team. Tengo las certificaciones CRTA y AD-RTS de CyberWarFare Labs, donde practiqué ataques reales a Active Directory. Entender cómo se compromete un dominio me ayuda a diseñar controles, revisar código y documentar cómo detectar y mitigar cada técnica.'
+    - 'Vengo del red team. Tengo las certificaciones CRTA, AD-RTS y CRT-ID de CyberWarFare Labs, donde practiqué ataques reales a Active Directory e infraestructura de red team. Entender cómo se compromete un dominio me ayuda a diseñar controles, revisar código y documentar cómo detectar y mitigar cada técnica.'
     - 'También construyo: llevé a producción BillarPro, un sistema de gestión que opera en un negocio real, y como aprendiz de infraestructura TI en Entelgy endurecí equipos corporativos y apoyé una auditoría ISO 27001. Busco roles de AppSec o DevSecOps en Colombia o remotos en LATAM.'
   en:
     - "I'm a final-year Systems Engineering student at Universidad ECCI and a Software Development Technologist. I focus on application security and DevSecOps: software that is secure by design, not patched at the end."
-    - 'I come from red teaming. I hold the CRTA and AD-RTS certifications from CyberWarFare Labs, where I practiced real Active Directory attacks. Understanding how a domain gets compromised helps me design controls, review code and document how to detect and mitigate each technique.'
+    - 'I come from red teaming. I hold the CRTA, AD-RTS and CRT-ID certifications from CyberWarFare Labs, where I practiced real Active Directory attacks and red team infrastructure. Understanding how a domain gets compromised helps me design controls, review code and document how to detect and mitigate each technique.'
     - "I also build: I took BillarPro, a management system now running at a real business, to production, and as an IT infrastructure apprentice at Entelgy I hardened corporate endpoints and supported an ISO 27001 audit. I'm looking for AppSec or DevSecOps roles in Colombia or remote across LATAM."
 
 location:
@@ -99,6 +99,9 @@ timeline:
   - date: 2026-12
     kind: cert
     label: { es: 'AD-RTS, CyberWarFare Labs', en: 'AD-RTS, CyberWarFare Labs' }
+  - date: 2026-12
+    kind: cert
+    label: { es: 'CRT-ID, CyberWarFare Labs', en: 'CRT-ID, CyberWarFare Labs' }
 
 # Rutas relativas, sin "/" inicial. Los PDF van en public/cv/.
 cv:
