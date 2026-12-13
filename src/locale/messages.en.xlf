@@ -287,8 +287,8 @@
         <target>Skills and evidence</target>
       </trans-unit>
       <trans-unit id="home.skills.lead" datatype="html">
-        <source>Cada skill muestra cuántas entradas lo evidencian y enlaza a ellas.</source>
-        <target>Each skill shows how many entries back it up and links to them.</target>
+        <source>Cada skill muestra cuántas entradas lo evidencian.</source>
+        <target>Each skill shows how many entries back it up.</target>
       </trans-unit>
       <trans-unit id="home.stats.label" datatype="html">
         <source>Métricas</source>
